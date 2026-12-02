@@ -42,7 +42,7 @@ jobs:
           CREATED_AT: ${{ github.event.pull_request.created_at }}
           REPOSITORY: ${{ github.repository }}
           # Public fork rollout scope. The controller and BugServer also verify the PR.
-          FORK_SOURCE_ID: '1474225605'
+          FORK_SOURCE_ID: 'all'
           FORK_SINCE: '1795771524000'
           INTERNAL_SINCE: ${{ vars.VISACTOR_WORKFLOW_INTERNAL_SINCE }}
         run: |
