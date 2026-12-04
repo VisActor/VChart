@@ -117,7 +117,7 @@ export function validateResults(result, ids) {
     throw fault('RESULT_SET_MISMATCH', '阶段结果与选中用例集合不一致');
 }
 /** 运行冻结套件的一个阶段，保留已落盘的原始结果供失败汇总。 */
-export async function executePhase(root, runDir, phase, url, ids, runtime) {
+export async function executePhase(root, runDir, phase, url, ids, runtime, functional = false) {
   const require = createRequire(path.join(root, 'packages/vchart/package.json'));
   await fs.rm(path.join(runDir, `${phase}-result.json`), { force: true });
   const code = await runtime.run(
@@ -128,7 +128,7 @@ export async function executePhase(root, runDir, phase, url, ids, runtime) {
     {
       allowFailure: true,
       code: 'EXECUTION_FAILED',
-      env: { VISUAL_RUN_DIR: runDir, VISUAL_BASE_URL: url, VISUAL_PHASE: phase, VISUAL_CASE_IDS: JSON.stringify(ids) }
+      env: { VISUAL_RELEASE_FUNCTIONAL: functional ? '1' : '', VISUAL_RUN_DIR: runDir, VISUAL_BASE_URL: url, VISUAL_PHASE: phase, VISUAL_CASE_IDS: JSON.stringify(ids) }
     }
   );
   let result;
