@@ -61,7 +61,10 @@ export async function productGates(root, repository) {
       files.push([pkg,await fileManifest(suite)]);
       caseIds.push(...(await loadCases(suite)).map(row=>pkg+'-'+row.id));
     }
-    if (chart) caseIds.push(...statCases(true));
+    if (chart) {
+      files.push(['vchart-statplots',await fileManifest(join(packages,'vchart-statplots/__tests__/browser'))]);
+      caseIds.push(...statCases(true));
+    }
     return {expectedTests:tests,playwright:{caseIds,suiteDigest:hash(files),environmentDigest:hash(environment)},environment};
   }
 
@@ -72,7 +75,8 @@ export async function productGates(root, repository) {
     const tests=[];
     for (const [pkg,config] of unitConfigurations) {
       const file=join(output,pkg+'-'+config+'.json');
-      jest(pkg,config,['--silent','--json','--outputFile',file]);
+      // Jest 默认按上次耗时/失败记录重排文件；每次发布使用独立缓存，避免复用其他任务的调度状态。
+      jest(pkg,config,['--cacheDirectory',join(output,pkg+'-'+config+'-cache'),'--silent','--json','--outputFile',file]);
       const report=JSON.parse(await readFile(file,'utf8'));
       if (!report.success || !report.testResults.length || report.numFailedTests || report.numPendingTests || report.numTodoTests)
         throw new Error('单测失败或跳过 '+pkg);
