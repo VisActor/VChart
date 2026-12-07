@@ -438,3 +438,21 @@ test('恢复仅用 Actions 读权限核验原 run，拒绝无审批、自审和�
   await verifyRecovery(env,api);
   await verifyRecovery({...env,GITHUB_RUN_ATTEMPT:'1'},()=>assert.fail('首次运行无需回读恢复审核'));
 });
+
+test('发布 CI 先核对源码和浏览器清单，有缺项或跳过即失败', async t => {
+  const { verifyProductGates } = await import('./product-gates.mjs');
+  const root = mkdtempSync(join(tmpdir(), 'release-gate-test-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const gates = {
+    inspect: async () => ({ expectedTests: ['source'], playwright: { caseIds: ['scene'] } }),
+    unit: async () => [{ id: 'source', status: 'passed' }],
+    playwright: async () => [{ id: 'scene', status: 'passed' }]
+  };
+  const run = () => verifyProductGates(gates, mkdtempSync(join(root, 'attempt-')));
+  await run();
+  gates.playwright = async () => [{ id: 'scene', status: 'skipped' }];
+  await assert.rejects(run(), /playwright/);
+  gates.unit = async () => [];
+  gates.playwright = () => assert.fail('单测失败后不能执行浏览器检查');
+  await assert.rejects(run(), /unit/);
+});

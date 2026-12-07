@@ -121,3 +121,21 @@ export async function productGates(root, repository) {
   }
   return {inspect,unit,playwright};
 }
+
+// 发布 CI 在独立检出先冻结清单，再逐项核对真实执行结果。任何缺项或失败均阻止制品准备。
+export async function verifyProductGates(gates, output) {
+  const { expectedTests, playwright } = await gates.inspect();
+  for (const [kind, expected] of [['unit', expectedTests], ['playwright', playwright.caseIds]]) {
+    const directory = join(output, kind);
+    await mkdir(directory);
+    const results = await gates[kind](directory);
+    const expectedSorted = [...expected].sort();
+    const ids = results.map(row => row.id).sort();
+    if (!expected.length || ids.length !== expected.length ||
+        results.some(row => row.status !== 'passed') ||
+        ids.some((id, index) => id !== expectedSorted[index])) {
+      throw new Error(kind + ' 未完整通过冻结用例清单');
+    }
+    console.log(kind + ' 全部通过，共 ' + ids.length + ' 项');
+  }
+}

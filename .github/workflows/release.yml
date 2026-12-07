@@ -565,7 +565,37 @@ jobs:
             git push --no-verify origin ${{ github.ref_name }}
           fi
 
+  verify-frozen-source:
+    if: github.event_name == 'push' && github.run_attempt == 1 && vars.MANAGED_RELEASE == 'true' && (startsWith(github.ref_name, 'release/') || (startsWith(github.ref_name, 'pre-release/') && contains(github.ref_name, '-alpha.')))
+    runs-on: macos-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install frozen test dependencies
+        run: |
+          brew install pkg-config cairo pango libpng jpeg giflib librsvg
+          node common/scripts/install-run-rush.js install --bypass-policy
+          node packages/vchart/node_modules/@playwright/test/cli.js install chromium
+      - name: Verify all frozen unit and Chromium cases
+        run: |
+          node --input-type=module <<'NODE'
+          import { productGates, verifyProductGates } from './.github/scripts/product-gates.mjs';
+          import { mkdtemp } from 'node:fs/promises';
+          import { join } from 'node:path';
+          const output = await mkdtemp(join(process.env.RUNNER_TEMP, 'release-gates-'));
+          await verifyProductGates(await productGates(process.cwd(), 'VisActor/VChart'), output);
+          NODE
+
   prepare-frozen:
+    needs: verify-frozen-source
     if: github.event_name == 'push' && github.run_attempt == 1 && vars.MANAGED_RELEASE == 'true' && (startsWith(github.ref_name, 'release/') || (startsWith(github.ref_name, 'pre-release/') && contains(github.ref_name, '-alpha.')))
     runs-on: macos-latest
     permissions:
@@ -742,7 +772,10 @@ jobs:
       # ===== Hotfix flow =====
 
   publish-frozen:
-    if: vars.MANAGED_RELEASE == 'true' && (startsWith(github.ref_name, 'release/') || (startsWith(github.ref_name, 'pre-release/') && contains(github.ref_name, '-alpha.')))
+    if: >-
+      !cancelled() && github.event_name == 'push' && vars.MANAGED_RELEASE == 'true' && (startsWith(github.ref_name, 'release/') || (startsWith(github.ref_name, 'pre-release/') && contains(github.ref_name, '-alpha.'))) &&
+      (needs.prepare-frozen.result == 'success' ||
+      (github.run_attempt > 1 && needs.prepare-frozen.result == 'skipped'))
     needs: prepare-frozen
     runs-on: ubuntu-latest
     timeout-minutes: 35
@@ -774,7 +807,9 @@ jobs:
         run: node .github/scripts/release-frozen.cjs publish
 
   finalize-frozen:
-    if: vars.MANAGED_RELEASE == 'true' && (startsWith(github.ref_name, 'release/') || (startsWith(github.ref_name, 'pre-release/') && contains(github.ref_name, '-alpha.')))
+    if: >-
+      !cancelled() && github.event_name == 'push' && vars.MANAGED_RELEASE == 'true' && (startsWith(github.ref_name, 'release/') || (startsWith(github.ref_name, 'pre-release/') && contains(github.ref_name, '-alpha.'))) &&
+      needs.publish-frozen.result == 'success'
     needs: publish-frozen
     runs-on: ubuntu-latest
     timeout-minutes: 10
