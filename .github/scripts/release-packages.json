@@ -1,0 +1,46 @@
+[
+  {
+    "name": "@visactor/lark-vchart",
+    "folder": "packages/lark-vchart"
+  },
+  {
+    "name": "@visactor/openinula-vchart",
+    "folder": "packages/openinula-vchart"
+  },
+  {
+    "name": "@visactor/react-vchart",
+    "folder": "packages/react-vchart"
+  },
+  {
+    "name": "@visactor/taro-vchart",
+    "folder": "packages/taro-vchart"
+  },
+  {
+    "name": "@visactor/vchart",
+    "folder": "packages/vchart"
+  },
+  {
+    "name": "@visactor/vchart-extension",
+    "folder": "packages/vchart-extension"
+  },
+  {
+    "name": "@visactor/vchart-schema",
+    "folder": "packages/vchart-schema"
+  },
+  {
+    "name": "@visactor/vchart-statplots",
+    "folder": "packages/vchart-statplots"
+  },
+  {
+    "name": "@visactor/vchart-types",
+    "folder": "packages/vchart-types"
+  },
+  {
+    "name": "@visactor/vutils-extension",
+    "folder": "packages/vutils-extension"
+  },
+  {
+    "name": "@visactor/wx-vchart",
+    "folder": "packages/wx-vchart"
+  }
+]

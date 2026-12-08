@@ -1,3 +1,4 @@
+# vchart-release-notes: 1
 name: Release CI
 
 on:
@@ -17,10 +18,11 @@ on:
 jobs:
   release:
     if: >-
-      github.event_name == 'workflow_dispatch' ||
+      !(vars.MANAGED_RELEASE == 'true' && (startsWith(github.ref_name, 'release/') || (startsWith(github.ref_name, 'pre-release/') && contains(github.ref_name, '-alpha.')))) &&
+      (github.event_name == 'workflow_dispatch' ||
       startsWith(github.ref_name, 'release/') ||
       startsWith(github.ref_name, 'hotfix/') ||
-      startsWith(github.ref_name, 'pre-release/')
+      startsWith(github.ref_name, 'pre-release/'))
     runs-on: macos-latest
     permissions:
       id-token: write # OIDC for npm publish (single entry)
@@ -562,3 +564,275 @@ jobs:
             git commit -m "build: prerelease version ${{ steps.package_version_prerelease.outputs.current_version }} [skip ci]" -n
             git push --no-verify origin ${{ github.ref_name }}
           fi
+
+  verify-frozen-source:
+    if: github.event_name == 'push' && github.run_attempt == 1 && vars.MANAGED_RELEASE == 'true' && (startsWith(github.ref_name, 'release/') || (startsWith(github.ref_name, 'pre-release/') && contains(github.ref_name, '-alpha.')))
+    runs-on: macos-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install frozen test dependencies
+        run: |
+          brew install pkg-config cairo pango libpng jpeg giflib librsvg
+          node common/scripts/install-run-rush.js install --bypass-policy
+          node packages/vchart/node_modules/@playwright/test/cli.js install chromium
+      - name: Verify all frozen unit and Chromium cases
+        run: |
+          node --input-type=module <<'NODE'
+          import { productGates, verifyProductGates } from './.github/scripts/product-gates.mjs';
+          import { mkdtemp } from 'node:fs/promises';
+          import { join } from 'node:path';
+          const output = await mkdtemp(join(process.env.RUNNER_TEMP, 'release-gates-'));
+          await verifyProductGates(await productGates(process.cwd(), 'VisActor/VChart'), output);
+          NODE
+
+  prepare-frozen:
+    needs: verify-frozen-source
+    if: github.event_name == 'push' && github.run_attempt == 1 && vars.MANAGED_RELEASE == 'true' && (startsWith(github.ref_name, 'release/') || (startsWith(github.ref_name, 'pre-release/') && contains(github.ref_name, '-alpha.')))
+    runs-on: macos-latest
+    permissions:
+      contents: read
+    concurrency:
+      group: vchart-managed-${{ github.ref_name }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Set frozen artifact directory
+        run: echo "RELEASE_ARTIFACT_DIR=$RUNNER_TEMP/vchart-release" >> "$GITHUB_ENV"
+      - name: Prepare release tools
+        run: |
+          git config user.name "$GITHUB_ACTOR"
+          git config user.email "$GITHUB_ACTOR@users.noreply.github.com"
+          brew install pkg-config cairo pango libpng jpeg giflib librsvg
+          npm install -g pnpm@10.7.0
+          node common/scripts/install-run-rush.js install --bypass-policy
+      - name: Apply reviewed release notes
+        if: startsWith(github.ref_name, 'release/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node .github/scripts/release-frozen.cjs notes
+      - name: Parse semver (release)
+        if: startsWith(github.ref_name, 'release/')
+        id: semver_release
+        uses: xile611/read-package-version-action@main
+        with:
+          path: packages/vchart
+          semver_string: ${{ github.ref_name }}
+          semver_pattern: '^release/(.*)$'
+
+      - name: Check version-policy version (release)
+        if: startsWith(github.ref_name, 'release/')
+        id: release_version_policy
+        env:
+          RELEASE_VERSION: ${{ steps.semver_release.outputs.full }}
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+
+          const policies = JSON.parse(fs.readFileSync('common/config/rush/version-policies.json', 'utf8'));
+          const policyVersion = policies[0] && policies[0].version;
+          const releaseVersion = process.env.RELEASE_VERSION;
+
+          const parseVersion = version => String(version).split('-')[0].split('.').map(Number);
+          const compareVersion = (a, b) => {
+            const av = parseVersion(a);
+            const bv = parseVersion(b);
+            for (let i = 0; i < Math.max(av.length, bv.length); i++) {
+              const diff = (av[i] || 0) - (bv[i] || 0);
+              if (diff !== 0) {
+                return diff;
+              }
+            }
+            return 0;
+          };
+
+          if (!releaseVersion || !policyVersion) {
+            console.error('Missing release version or version-policy version.', { releaseVersion, policyVersion });
+            process.exit(1);
+          }
+
+          const result = compareVersion(releaseVersion, policyVersion);
+          if (result < 0) {
+            console.error(`Release version ${releaseVersion} is lower than version-policy version ${policyVersion}.`);
+            process.exit(1);
+          }
+
+          const shouldSkip = result === 0 ? 'true' : 'false';
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `skip_next_bump=${shouldSkip}\n`);
+          console.log(
+            result === 0
+              ? `Release version ${releaseVersion} equals version-policy version ${policyVersion}, skip nextBump update.`
+              : `Release version ${releaseVersion} is greater than version-policy version ${policyVersion}, update nextBump.`
+          );
+          NODE
+
+      - name: update nextBump (release)
+        if: startsWith(github.ref_name, 'release/') && steps.release_version_policy.outputs.skip_next_bump != 'true'
+        uses: xile611/set-next-bump-of-rush@main
+        with:
+          release_version: ${{ steps.semver_release.outputs.full }}
+          write_next_bump: true
+
+      - name: Reset version-policy base version (release)
+        if: startsWith(github.ref_name, 'release/')
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+
+          const packageJson = JSON.parse(fs.readFileSync('packages/vchart/package.json', 'utf8'));
+          const policiesPath = 'common/config/rush/version-policies.json';
+          const policies = JSON.parse(fs.readFileSync(policiesPath, 'utf8'));
+
+          if (!policies[0]) {
+            throw new Error('Missing version policy.');
+          }
+
+          policies[0].version = packageJson.version;
+          fs.writeFileSync(policiesPath, JSON.stringify(policies));
+          NODE
+
+      - name: Generate rush version (release)
+        if: startsWith(github.ref_name, 'release/')
+        run: node common/scripts/install-run-rush.js version --bump
+
+      - name: Update version (release)
+        if: startsWith(github.ref_name, 'release/')
+        run: node common/scripts/apply-release-version.js 'none' ${{ steps.semver_release.outputs.main }}
+
+      # 所有发布分支在第一次编译前写入最终版本。
+      - name: Parse semver (pre-release)
+        if: startsWith(github.ref_name, 'pre-release/')
+        id: semver_prerelease
+        uses: xile611/read-package-version-action@main
+        with:
+          path: packages/vchart
+          semver_string: ${{ github.ref_name }}
+          semver_pattern: '^pre-release/(.*)$'
+
+      - name: Apply prereleaseName (pre-release)
+        if: startsWith(github.ref_name, 'pre-release/')
+        run: node common/scripts/apply-release-version.js ${{ steps.semver_prerelease.outputs.pre_release_name }} ${{ steps.semver_prerelease.outputs.main }}
+
+      - name: Refresh release lockfile
+        # 发布提交的 workspace 依赖及精确 peer 必须匹配目标版本，新的检出才能安装。
+        run: node common/scripts/install-run-rush.js update --bypass-policy
+
+      - name: Build VChart and its dependencies
+        env:
+          NODE_OPTIONS: '--max_old_space_size=4096'
+        # lark-vchart 和 wx-vchart 的入口由 VChart 写入，Rush 依赖图不包含这条关系。
+        run: node common/scripts/install-run-rush.js build --to @visactor/vchart
+
+      - name: Build release adapters and extensions
+        env:
+          NODE_OPTIONS: '--max_old_space_size=4096'
+        run: |
+          targets=(--only @visactor/vchart-statplots --only @visactor/react-vchart
+            --only @visactor/openinula-vchart --only @visactor/taro-vchart --only @visactor/lark-vchart --only @visactor/wx-vchart
+            --only @visactor/vchart-extension)
+          node common/scripts/install-run-rush.js release-build --parallelism 2 "${targets[@]}"
+
+      - name: Freeze release commit and tarballs
+        run: node .github/scripts/release-frozen.cjs prepare
+      - name: Verify frozen UMDs in Chromium
+        run: |
+          node packages/vchart/node_modules/@playwright/test/cli.js install chromium
+          node -e "const p=require('./common/scripts/publish-release'); const {version}=require(process.env.RELEASE_ARTIFACT_DIR+'/manifest.json'); p.verifyBrowserPackages(p.validatePackages(process.env.RELEASE_ARTIFACT_DIR,version),version).catch(e=>{console.error(e); process.exitCode=1})"
+      - uses: actions/upload-artifact@v4
+        if: startsWith(github.ref_name, 'release/') || (startsWith(github.ref_name, 'pre-release/') && contains(github.ref_name, '-alpha.'))
+        with:
+          name: vchart-release-manifest-${{ github.run_id }}-1
+          path: ${{ runner.temp }}/vchart-release/manifest.json
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v4
+        if: startsWith(github.ref_name, 'release/') || (startsWith(github.ref_name, 'pre-release/') && contains(github.ref_name, '-alpha.'))
+        with:
+          name: vchart-release-prepared-${{ github.run_id }}-1
+          path: |
+            ${{ runner.temp }}/vchart-release/*.tgz
+            ${{ runner.temp }}/vchart-release/prepared.bundle
+            ${{ runner.temp }}/vchart-release/manifest.json
+          if-no-files-found: error
+
+      # ===== Hotfix flow =====
+
+  publish-frozen:
+    if: >-
+      !cancelled() && github.event_name == 'push' && vars.MANAGED_RELEASE == 'true' && (startsWith(github.ref_name, 'release/') || (startsWith(github.ref_name, 'pre-release/') && contains(github.ref_name, '-alpha.'))) &&
+      (needs.prepare-frozen.result == 'success' ||
+      (github.run_attempt > 1 && needs.prepare-frozen.result == 'skipped'))
+    needs: prepare-frozen
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    # 重跑作业须由恢复环境的审核者批准，原始 push 仍沿用现有 GitHub App。
+    environment: ${{ github.run_attempt == 1 && 'vchart-release-push' || 'vchart-release-recovery' }}
+    permissions:
+      actions: read
+      contents: read
+      id-token: write
+    steps:
+      - name: Set frozen artifact directory
+        run: echo "RELEASE_ARTIFACT_DIR=$RUNNER_TEMP/vchart-release" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3' # 使用内置 npm 11.19.1 支持 Trusted Publishing
+          registry-url: https://registry.npmjs.org
+      - uses: actions/download-artifact@v4
+        with:
+          name: vchart-release-prepared-${{ github.run_id }}-1
+          path: ${{ env.RELEASE_ARTIFACT_DIR }}
+      - name: Publish missing frozen tarballs
+        env:
+          RECOVERY_ENVIRONMENT_ID: ${{ vars.RECOVERY_ENVIRONMENT_ID }}
+          GH_TOKEN: ${{ github.token }}
+        run: node .github/scripts/release-frozen.cjs publish
+
+  finalize-frozen:
+    if: >-
+      !cancelled() && github.event_name == 'push' && vars.MANAGED_RELEASE == 'true' && (startsWith(github.ref_name, 'release/') || (startsWith(github.ref_name, 'pre-release/') && contains(github.ref_name, '-alpha.'))) &&
+      needs.publish-frozen.result == 'success'
+    needs: publish-frozen
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: ${{ github.run_attempt == 1 && 'vchart-release-push' || 'vchart-release-recovery' }}
+    permissions:
+      actions: read
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Set frozen artifact directory
+        run: echo "RELEASE_ARTIFACT_DIR=$RUNNER_TEMP/vchart-release" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.22.2'
+      - uses: actions/download-artifact@v4
+        with:
+          name: vchart-release-prepared-${{ github.run_id }}-1
+          path: ${{ env.RELEASE_ARTIFACT_DIR }}
+      - name: Advance original branch and reconcile product PR
+        env:
+          RECOVERY_ENVIRONMENT_ID: ${{ vars.RECOVERY_ENVIRONMENT_ID }}
+          GH_TOKEN: ${{ github.token }}
+        run: node .github/scripts/release-frozen.cjs finalize
