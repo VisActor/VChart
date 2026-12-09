@@ -565,37 +565,8 @@ jobs:
             git push --no-verify origin ${{ github.ref_name }}
           fi
 
-  verify-frozen-source:
-    if: github.event_name == 'push' && github.run_attempt == 1 && vars.MANAGED_RELEASE == 'true' && (startsWith(github.ref_name, 'release/') || (startsWith(github.ref_name, 'pre-release/') && contains(github.ref_name, '-alpha.')))
-    runs-on: macos-latest
-    timeout-minutes: 60
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.sha }}
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Install frozen test dependencies
-        run: |
-          brew install pkg-config cairo pango libpng jpeg giflib librsvg
-          node common/scripts/install-run-rush.js install --bypass-policy
-          node packages/vchart/node_modules/@playwright/test/cli.js install chromium
-      - name: Verify all frozen unit and Chromium cases
-        run: |
-          node --input-type=module <<'NODE'
-          import { productGates, verifyProductGates } from './.github/scripts/product-gates.mjs';
-          import { mkdtemp } from 'node:fs/promises';
-          import { join } from 'node:path';
-          const output = await mkdtemp(join(process.env.RUNNER_TEMP, 'release-gates-'));
-          await verifyProductGates(await productGates(process.cwd(), 'VisActor/VChart'), output);
-          NODE
-
+  # 完整发布在机器人开发机或个人 CLI 本机完成源码门禁，CI 从冻结制品开始。
   prepare-frozen:
-    needs: verify-frozen-source
     if: github.event_name == 'push' && github.run_attempt == 1 && vars.MANAGED_RELEASE == 'true' && (startsWith(github.ref_name, 'release/') || (startsWith(github.ref_name, 'pre-release/') && contains(github.ref_name, '-alpha.')))
     runs-on: macos-latest
     permissions:
