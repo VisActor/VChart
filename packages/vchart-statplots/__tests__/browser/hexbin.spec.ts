@@ -3,6 +3,7 @@ import type { Page } from '@playwright/test';
 import type { HexbinPlotSpec } from '../../src/types';
 import type { HexbinBin } from '../../src/plots/hexbin/binning';
 import { hexbinPoints } from '../fixtures/hexbin';
+import assert from 'node:assert/strict';
 import fs from 'fs';
 import path from 'path';
 
@@ -81,25 +82,26 @@ async function read(page: Page) {
   });
 }
 type Snapshot = Awaited<ReturnType<typeof read>>;
+// Verify every cell in the captured geometry without recording a Playwright step for each vertex.
 function expectRegular(result: Snapshot, count: number) {
   expect(result.errors).toEqual([]);
   expect(result.cells.reduce((sum: number, cell: Snapshot['cells'][number]) => sum + cell.datum.count, 0)).toBe(count);
   let maxDeviation = 0;
   for (const cell of result.cells) {
-    expect(cell.datum.count).toBeGreaterThan(0);
-    expect(cell.points).toHaveLength(6);
+    assert.ok(cell.datum.count > 0, `Empty cell ${cell.datum.id}`);
+    assert.equal(cell.points.length, 6, `Vertex count for ${cell.datum.id}`);
     const edges = cell.points.map((p, i) => {
       const next = cell.points[(i + 1) % 6];
       return Math.hypot(p.x - next.x, p.y - next.y);
     });
     maxDeviation = Math.max(maxDeviation, Math.max(...edges) - Math.min(...edges));
-    expect(Math.min(...edges)).toBeGreaterThan(0);
+    assert.ok(Math.min(...edges) > 0, `Invalid edge for ${cell.datum.id}`);
     cell.points.forEach((p, i) => {
       const prev = cell.points[(i + 5) % 6],
         next = cell.points[(i + 1) % 6];
       const cosine =
         ((prev.x - p.x) * (next.x - p.x) + (prev.y - p.y) * (next.y - p.y)) / (edges[i] * edges[(i + 5) % 6]);
-      expect(Math.abs(cosine + 0.5)).toBeLessThan(1e-7);
+      assert.ok(Math.abs(cosine + 0.5) < 1e-7, `Invalid angle for ${cell.datum.id} at vertex ${i}`);
     });
   }
   expect(maxDeviation).toBeLessThan(1e-5);
@@ -278,8 +280,9 @@ test('10k and 100k observations are binned once per compile and survive render, 
     const start = Date.now();
     await resize(page, 420, 360);
     const resizeMs = Date.now() - start;
-    expectRegular(await read(page), count + 1);
-    expect(raw(await read(page))).toEqual(raw(before));
+    const resized = await read(page);
+    expectRegular(resized, count + 1);
+    expect(raw(resized)).toEqual(raw(before));
     const releaseMs = await page.evaluate(() => {
       const start = performance.now();
       (window as any).chart.release();
