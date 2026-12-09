@@ -39,6 +39,8 @@ export declare abstract class BaseLegend<T extends ILegendCommonSpec> extends Ba
     protected abstract _getLegendConstructor(): any;
     protected abstract _initEvent(): void;
     private _bindLegendDataChange;
+    protected _updateLegendData(): void;
+    protected _onRawDataUpdate(): void;
     protected initData(): void;
     setSelectedData(selectedData: StringOrNumber[]): void;
     afterSetLayoutStartPoint(pos: IPoint): void;

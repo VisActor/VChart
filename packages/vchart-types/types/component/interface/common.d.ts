@@ -27,6 +27,7 @@ export interface IComponent extends ILayoutModel {
     getVRenderComponents: () => IGraphic[];
     clear: () => void;
     getDatum: (childGraphic?: IGraphic) => any | undefined;
+    onGlobalScaleDomainUpdate?: () => void;
 }
 export interface IComponentConstructor extends IModelConstructor {
     type: string;
