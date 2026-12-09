@@ -17,3 +17,28 @@ test('clears all brush state before releasing any region container', () => {
   children.forEach(child => expect(child.removeAllChild).toHaveBeenCalledTimes(1));
   expect(brush._brushComponents).toBeNull();
 });
+
+test('updates every region range and resets shared brush state once', () => {
+  const brush = Object.create(Brush.prototype) as any;
+  brush._spec = {};
+  brush._relativeRegions = [1, 2, 3];
+  brush._brushComponents = brush._relativeRegions.map(() => ({
+    setAttributes: jest.fn(),
+    children: [{ removeAllChild: jest.fn() }]
+  }));
+  brush._getBrushInteractiveAttr = (region: number) => ({ xRange: [0, region] });
+  brush._initItemMap = jest.fn();
+  brush._itemMap = {};
+  brush._linkedItemMap = {};
+
+  brush._updateBrushComponents();
+
+  brush._brushComponents.forEach((component: any, index: number) => {
+    expect(component.setAttributes).toHaveBeenCalledWith(expect.objectContaining({ xRange: [0, index + 1] }));
+    expect(component.children[0].removeAllChild).toHaveBeenCalledTimes(1);
+  });
+  expect(brush._initItemMap.mock.calls).toEqual([
+    [brush._itemMap, brush._outOfBrushElementsMap, ''],
+    [brush._linkedItemMap, brush._linkedOutOfBrushElementsMap, '']
+  ]);
+});
