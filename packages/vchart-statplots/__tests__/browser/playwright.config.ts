@@ -4,12 +4,19 @@ import path from 'path';
 export default defineConfig({
   testDir: __dirname,
   testMatch: '*.spec.ts',
-  // 性能场景单独串行运行，其他文件在原发布配额内共享两个 worker。
+  // 最大散点场景独占浏览器预算，其余性能文件串行，与独立功能文件共享两个 worker。
   workers: process.env.VCHART_BROWSER_INPUTS ? 2 : 1,
   projects: process.env.VCHART_BROWSER_INPUTS
     ? [
-        { name: 'performance', testMatch: '*performance.spec.ts', workers: 1 },
-        { name: 'functional', testIgnore: '*performance.spec.ts', dependencies: ['performance'] }
+        { name: 'pair', testMatch: 'pair-performance.spec.ts', workers: 1 },
+        {
+          name: 'performance',
+          testMatch: '*performance.spec.ts',
+          testIgnore: 'pair-performance.spec.ts',
+          dependencies: ['pair'],
+          workers: 1
+        },
+        { name: 'functional', testIgnore: '*performance.spec.ts', dependencies: ['pair'] }
       ]
     : undefined,
   retries: 0,
