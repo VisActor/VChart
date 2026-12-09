@@ -4,7 +4,14 @@ import path from 'path';
 export default defineConfig({
   testDir: __dirname,
   testMatch: '*.spec.ts',
-  workers: 1,
+  // 性能场景单独串行运行，其他文件在原发布配额内共享两个 worker。
+  workers: process.env.VCHART_BROWSER_INPUTS ? 2 : 1,
+  projects: process.env.VCHART_BROWSER_INPUTS
+    ? [
+        { name: 'performance', testMatch: '*performance.spec.ts', workers: 1 },
+        { name: 'functional', testIgnore: '*performance.spec.ts', dependencies: ['performance'] }
+      ]
+    : undefined,
   retries: 0,
   timeout: 30000,
   outputDir: path.resolve(__dirname, '../../../../.vchart-statplots/test-results'),
