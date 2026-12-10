@@ -59,6 +59,7 @@ export declare class Brush<T extends IBrushSpec = IBrushSpec> extends BaseCompon
     _compareSpec(spec: T, prevSpec: T): import("../../model/interface").IUpdateSpecResult;
     protected _isComponentOnlySpecChange(spec: T, prevSpec: T): boolean;
     onLayoutEnd(): void;
+    private _updateBrushComponents;
     protected _updateBrushComponent(region: IRegion, componentIndex: number): void;
     protected _shouldEnableInteractive(): boolean;
     protected _createBrushComponent(region: IRegion, componentIndex: number): void;

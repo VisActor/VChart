@@ -23,6 +23,8 @@ export declare class ContinuousLegend<T extends IColorLegendSpec | ISizeLegendSp
     init(option: IModelInitOption): void;
     private _getScaleInGlobal;
     protected _initLegendData(): DataView;
+    protected _onRawDataUpdate(): void;
+    onGlobalScaleDomainUpdate(): void;
     protected _initSelectedData(): void;
     private _addDefaultTitleText;
     protected _getLegendAttributes(rect: ILayoutRect): any;
