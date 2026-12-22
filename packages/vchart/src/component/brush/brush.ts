@@ -219,9 +219,7 @@ export class Brush<T extends IBrushSpec = IBrushSpec> extends BaseComponent<T> i
   _compareSpec(spec: T, prevSpec: T) {
     if (this._brushComponents) {
       // FIXME: 这个逻辑放在这个方法里不太妥当？
-      this._relativeRegions.forEach((region: IRegion, index: number) => {
-        this._updateBrushComponent(region, index);
-      });
+      this._updateBrushComponents();
     }
     const result = super._compareSpec(spec, prevSpec);
     if (!isEqual(prevSpec, spec)) {
@@ -265,15 +263,21 @@ export class Brush<T extends IBrushSpec = IBrushSpec> extends BaseComponent<T> i
           this._createBrushComponent(region, index);
         });
       } else {
-        this._relativeRegions.forEach((region: IRegion, index: number) => {
-          this._updateBrushComponent(region, index);
-        });
+        this._updateBrushComponents();
       }
     }
   }
   /*** end: abstract pipe ***/
 
   /*** start: brush component ***/
+  private _updateBrushComponents() {
+    // 各区域独立更新交互范围，所有区域共用的选框和图元状态只重置一次。
+    if (this._relativeRegions.length) {
+      this._relativeRegions.forEach((region, index) => this._updateBrushComponent(region, index));
+      this.clearBrushStateAndMask();
+    }
+  }
+
   protected _updateBrushComponent(region: IRegion, componentIndex: number) {
     const interactiveAttr = this._getBrushInteractiveAttr(region);
     // 布局变化后, 更新可交互范围
@@ -282,10 +286,6 @@ export class Brush<T extends IBrushSpec = IBrushSpec> extends BaseComponent<T> i
       brushStyle: transformToGraphic(this._spec?.style),
       ...interactiveAttr
     } as any);
-
-    // 布局变化后，清空brushMask 和 重置图元高亮状态
-    this._initMarkBrushState(componentIndex, '');
-    brushComponent.children[0].removeAllChild();
   }
 
   protected _shouldEnableInteractive() {

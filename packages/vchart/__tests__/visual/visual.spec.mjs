@@ -92,6 +92,11 @@ for (const metadata of cases.filter(item => selectedIds.includes(item.id))) {
       await item.exercise?.(page);
       stage.description = item.exercise ? 'interaction' : 'verify';
       await item.verify(page);
+      // 发布门禁执行同一套交互和业务断言，截图对比由独立 Photo 门禁完成。
+      if (process.env.VISUAL_RELEASE_FUNCTIONAL === '1') {
+        await checkDrawing(page, errors);
+        return;
+      }
       stage.description = 'screenshot';
       await page.evaluate(() => document.fonts.ready);
       const screenshot = await stableScreenshot(page);
