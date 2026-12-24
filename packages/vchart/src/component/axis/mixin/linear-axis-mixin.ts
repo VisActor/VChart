@@ -240,7 +240,7 @@ export class LinearAxisMixin {
         domain = [minDomain, maxDomain];
       }
     }
-    this._applyDataDomainBounds(domain, (this._softDomainBounds ??= {}));
+    this._applyDataDomainBounds(domain, (this._softDomainBounds = {}));
     return domain;
   }
 
@@ -386,9 +386,8 @@ export class LinearAxisMixin {
 
       if (softMaxValue >= last(domain)) {
         domain[domain.length - 1] = softMaxValue;
+        softBounds.max = softMaxValue;
       }
-
-      softBounds.max = softMaxValue;
     }
   }
 

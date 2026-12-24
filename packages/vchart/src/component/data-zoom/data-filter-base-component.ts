@@ -183,7 +183,6 @@ export abstract class DataFilterBaseComponent<T extends IDataFilterComponentSpec
   protected abstract _createOrUpdateComponent(): void;
   protected abstract _computeWidth(): number;
   protected abstract _computeHeight(): number;
-  protected abstract _handleDataCollectionChange(): void;
   protected abstract _updateScaleRange(): void;
 
   /*** start: init event and event dispatch ***/
@@ -438,7 +437,7 @@ export abstract class DataFilterBaseComponent<T extends IDataFilterComponentSpec
 
     // 第一次渲染, 根据配置强制触发start和end变更
     if (!this._hasInitStateScale) {
-      if (this._start !== 0 || this._end !== 1) {
+      if (this._start !== 0 || this._end !== 1 || isValid(this._newDomain)) {
         // 初始筛选域已由 _syncWindowState 按比例尺和窗口模式解析。
         this.effect.onZoomChange();
       }
@@ -772,6 +771,47 @@ export abstract class DataFilterBaseComponent<T extends IDataFilterComponentSpec
     }
   }
 
+  protected _handleDataCollectionChange() {
+    this._data.getDataView().reRunAllTransform();
+    let rangeChanged = false;
+    if (this._hasInitStateScale) {
+      rangeChanged = this._updateStateScaleFromData();
+    } else {
+      this._initAfterLayout();
+    }
+    this._updateComponentFromData(rangeChanged);
+  }
+
+  protected _updateComponentFromData(rangeChanged: boolean) {
+    if (rangeChanged && this._component) {
+      this._createOrUpdateComponent();
+    }
+  }
+
+  /** 原始数据事件和图表更新共用状态同步；直接更新 DataView 也必须应用新窗口。 */
+  protected _updateStateScaleFromData() {
+    const wasContinuous = isContinuous(this._stateScale.type);
+    const continuous = !this._relatedAxisComponent && this._field ? this._isStateFieldContinuous() : wasContinuous;
+    const scaleTypeChanged = continuous !== wasContinuous;
+    if (scaleTypeChanged) {
+      this._initStateScale(continuous);
+    } else {
+      this._updateStateScaleDomain();
+    }
+    this._updateScaleRange();
+    const rangeChanged = this._updateWindowFromData(scaleTypeChanged);
+
+    if (this._spec.auto) {
+      const domain = this._stateScale.domain();
+      if (!isEqual(this._domainCache, domain)) {
+        this._domainCache = domain;
+        this._dataUpdating = true;
+        this.getChart()?.setLayoutTag(true, null, false);
+      }
+    }
+    return rangeChanged;
+  }
+
   // 数据更新流程
   onDataUpdate(): void {
     const { dataCollection, seriesCollection, stateFields, valueFields, isCategoryState } = this._collectDataInfo();
@@ -811,20 +851,9 @@ export abstract class DataFilterBaseComponent<T extends IDataFilterComponentSpec
     );
     this._data.getDataView().reRunAllTransform();
 
-    // 3. 重新计算domain
-    const domain = this._updateStateScaleDomain();
-
-    // 4. 数据更新只同步派生状态；原始数据回调已同步过窗口时不重复绘制组件。
-    if (this._updateWindowFromData()) {
+    // 原始数据回调已同步过窗口时，不重复筛选或绘制组件。
+    if (this._updateStateScaleFromData()) {
       this._createOrUpdateComponent();
-    }
-
-    // 5. 重新布局
-    // auto 模式下需要重新布局
-    if (this._spec.auto && !isEqual(this._domainCache, domain)) {
-      this._domainCache = domain;
-      this._dataUpdating = true;
-      this.getChart()?.setLayoutTag(true, null, false);
     }
   }
   private _parseFieldOfSeries(s: ISeries) {

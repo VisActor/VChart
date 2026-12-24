@@ -96,12 +96,6 @@ export class ScrollBar<T extends IScrollBarSpec = IScrollBarSpec> extends DataFi
     }
   }
 
-  protected _handleDataCollectionChange() {
-    if (this._spec.auto) {
-      const data = this._data.getDataView();
-      data.reRunAllTransform();
-    }
-  }
   /*** end: init event and event dispatch ***/
 
   protected _getComponentOnlySpecKeys() {

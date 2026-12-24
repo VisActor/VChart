@@ -417,6 +417,31 @@ export const cases = [
     file: './components/datazoom/datazoom-numeric-category.mjs'
   },
   {
+    id: 'datazoom-clear-fixed-axes',
+    purpose: '固定轴域时清空数据同步预览和手柄，并正确恢复值窗口',
+    file: './components/datazoom/datazoom-clear-fixed-axes.mjs'
+  },
+  {
+    id: 'datazoom-initial-missing-category',
+    purpose: 'DataZoom 首次渲染即筛除暂缺分类的值窗口，保留未关联参考系列',
+    file: './components/datazoom/datazoom-initial-missing-category.mjs'
+  },
+  {
+    id: 'scrollbar-field-statistics-update',
+    purpose: 'ScrollBar 随空域到数值域的统计类型变化重建比例尺并重新筛选',
+    file: './components/scrollbar/scrollbar-field-statistics-update.mjs'
+  },
+  {
+    id: 'scrollbar-dataview-update',
+    purpose: '直接更新原始 DataView 后 ScrollBar 同步值窗口、数据域和滑块',
+    file: './components/scrollbar/scrollbar-dataview-update.mjs'
+  },
+  {
+    id: 'axis-soft-domain-update',
+    purpose: '数据越过软边界后主轴与 DataZoom 状态域恢复一致的 nice 范围',
+    file: './components/axis/axis-soft-domain-update.mjs'
+  },
+  {
     id: 'datazoom-filter-update-empty',
     purpose: '回填数据后 DataZoom 按原窗口筛选并恢复预览',
     file: './components/datazoom/datazoom-filter-update-empty.mjs'

@@ -124,28 +124,8 @@ export class DataZoom<T extends IDataZoomSpec = IDataZoomSpec> extends DataFilte
     }
   }
 
-  protected _handleDataCollectionChange() {
-    const data = this._data.getDataView();
-    data.reRunAllTransform();
-    // 首次布局会初始化筛选窗口，后续数据更新才重新应用该窗口。
-    if (this._hasInitStateScale) {
-      const wasContinuous = isContinuous(this._stateScale.type);
-      const continuous = !this._relatedAxisComponent && this._field ? this._isStateFieldContinuous() : wasContinuous;
-      const scaleTypeChanged = continuous !== wasContinuous;
-      if (scaleTypeChanged) {
-        this._initStateScale(continuous);
-      } else {
-        // 关联轴可能已被旧窗口筛空，使用原始数据并保留轴的域配置。
-        this._updateStateScaleDomain();
-      }
-      this._updateScaleRange();
-      // 数据更新沿用当前窗口，初始窗口配置只在初始化时读取。
-      this._updateWindowFromData(scaleTypeChanged);
-      this._previewStateScale = null;
-    } else {
-      this._initAfterLayout();
-    }
-
+  protected _updateComponentFromData() {
+    this._previewStateScale = null;
     const domain = this._computeDomainOfValueScale();
 
     if (domain) {
@@ -154,10 +134,10 @@ export class DataZoom<T extends IDataZoomSpec = IDataZoomSpec> extends DataFilte
       }
       this._valueScale.domain(domain);
       this._updateValueScaleRange();
-
-      if (this._component) {
-        this._createOrUpdateComponent();
-      }
+    }
+    // 空数据也需要清除预览并同步手柄，不能依赖轴域变化触发的重新布局。
+    if (this._component) {
+      this._createOrUpdateComponent();
     }
   }
   /*** end: init event and event dispatch ***/
