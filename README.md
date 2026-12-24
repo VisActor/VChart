@@ -105,7 +105,7 @@ const spec = {
   }
 };
 
-// 'chart' is the id of your dom container, such as <div id="chart"></chart>
+// 'chart' is the id of your dom container, such as <div id="chart"></div>
 const vchart = new VChart(spec, { dom: 'chart' });
 vchart.renderAsync();
 ```
