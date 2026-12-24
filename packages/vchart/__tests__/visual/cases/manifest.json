@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "indexDigest": "05091cbf02d2deac7be24a7f8fb6b233fa4fd778463e7d3e9b0ee1c842eab625",
+  "indexDigest": "de17a6edcebc456b625dd2eb0c63eab7c39f14127c64b321f3c18c780ae55f67",
   "ids": [
     "title-resize-legend-layout",
     "injected-stage",
@@ -88,6 +88,15 @@
     "scrollbar-axis-range",
     "datazoom-preview",
     "datazoom-numeric-category",
+    "datazoom-filter-update-empty",
+    "datazoom-field-statistics-update",
+    "datazoom-filter-update-axis-bounds",
+    "datazoom-filter-update-axis-zero",
+    "datazoom-filter-update-axis-domain",
+    "datazoom-filter-update-interactive-window",
+    "datazoom-value-window-update",
+    "datazoom-field-axis-mode",
+    "datazoom-log-window-update",
     "waterfall-leader-line",
     "label-smart-invert",
     "radar-series",
