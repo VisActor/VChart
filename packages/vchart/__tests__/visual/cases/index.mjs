@@ -572,6 +572,11 @@ export const cases = [
     file: './components/marker/marker-label-background.mjs'
   },
   {
+      id: 'mark-line-variance',
+      purpose: '按字段计算样本方差和标准差标注线',
+      file: './components/marker/mark-line-variance.mjs'
+    },
+    {
     id: 'marker-statistics',
     purpose: '最小最大和平均值标注线',
     file: './components/marker/marker-statistics.mjs'
