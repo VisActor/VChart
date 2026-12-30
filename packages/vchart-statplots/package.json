@@ -38,7 +38,7 @@
     "@visactor/vchart": "2.2.2"
   },
   "dependencies": {
-    "@visactor/vutils": "~1.0.29"
+    "@visactor/vutils": "~1.0.30"
   },
   "devDependencies": {
     "@visactor/vchart": "workspace:2.2.2",
