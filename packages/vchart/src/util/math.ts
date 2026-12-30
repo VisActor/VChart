@@ -123,7 +123,7 @@ export function variance(data: any[], field?: string): number {
     return 0;
   }
 
-  const total = data.reduce((sum, cur) => sum + (field ? +cur[field] : +cur - averageNumber) ** 2, 0);
+  const total = data.reduce((sum, cur) => sum + ((field ? +cur[field] : +cur) - averageNumber) ** 2, 0);
   const value = total / (data.length - 1);
   return value;
 }
