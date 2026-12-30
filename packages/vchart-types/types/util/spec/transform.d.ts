@@ -1,3 +1,4 @@
+export declare function stripUnsafeKeys<T>(value: T): T;
 interface IFunctionTransformRegistry {
     getFunction: (key: string) => unknown;
 }

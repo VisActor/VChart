@@ -10571,6 +10571,20 @@
         }
       ]
     },
+    "EnvType": {
+      "enum": [
+        "browser",
+        "feishu",
+        "harmony",
+        "lynx",
+        "native",
+        "node",
+        "taro",
+        "tt",
+        "wx"
+      ],
+      "type": "string"
+    },
     "Event": {
       "properties": {
         "AT_TARGET": {
@@ -38173,6 +38187,219 @@
       },
       "type": "object"
     },
+    "IGlobal": {
+      "properties": {
+        "addEventListener": {
+          "allOf": [
+            {
+              "typeof": "function"
+            },
+            {
+              "typeof": "function"
+            }
+          ]
+        },
+        "applyStyles": {
+          "type": "boolean"
+        },
+        "copyToClipBoard": {
+          "typeof": "function"
+        },
+        "createCanvas": {
+          "typeof": "function"
+        },
+        "createDom": {
+          "typeof": "function"
+        },
+        "createImageSession": {
+          "typeof": "function"
+        },
+        "createOffscreenCanvas": {
+          "typeof": "function"
+        },
+        "devicePixelRatio": {
+          "type": "number"
+        },
+        "dispatchEvent": {
+          "typeof": "function"
+        },
+        "env": {
+          "$ref": "#/definitions/EnvType"
+        },
+        "envParams": {},
+        "getCancelAnimationFrame": {
+          "typeof": "function"
+        },
+        "getDocument": {
+          "typeof": "function"
+        },
+        "getDynamicCanvasCount": {
+          "typeof": "function"
+        },
+        "getElementById": {
+          "typeof": "function"
+        },
+        "getElementLeft": {
+          "typeof": "function"
+        },
+        "getElementTop": {
+          "typeof": "function"
+        },
+        "getElementTopLeft": {
+          "typeof": "function"
+        },
+        "getRequestAnimationFrame": {
+          "typeof": "function"
+        },
+        "getRootElement": {
+          "typeof": "function"
+        },
+        "getSpecifiedCancelAnimationFrame": {
+          "typeof": "function"
+        },
+        "getSpecifiedPerformanceRAF": {
+          "typeof": "function"
+        },
+        "getSpecifiedRequestAnimationFrame": {
+          "typeof": "function"
+        },
+        "getStaticCanvasCount": {
+          "typeof": "function"
+        },
+        "hooks": {
+          "typeof": "function"
+        },
+        "isChrome": {
+          "typeof": "function"
+        },
+        "isImageAnonymous": {
+          "type": "boolean"
+        },
+        "isMacOS": {
+          "typeof": "function"
+        },
+        "isSafari": {
+          "typeof": "function"
+        },
+        "loadArrayBuffer": {
+          "typeof": "function"
+        },
+        "loadBlob": {
+          "typeof": "function"
+        },
+        "loadImage": {
+          "typeof": "function"
+        },
+        "loadJson": {
+          "typeof": "function"
+        },
+        "loadSvg": {
+          "typeof": "function"
+        },
+        "mapToCanvasPoint": {
+          "typeof": "function"
+        },
+        "measureTextMethod": {
+          "enum": [
+            "native",
+            "quick",
+            "simple"
+          ],
+          "type": "string"
+        },
+        "optimizeVisible": {
+          "type": "boolean"
+        },
+        "releaseCanvas": {
+          "typeof": "function"
+        },
+        "removeDom": {
+          "typeof": "function"
+        },
+        "removeEventListener": {
+          "allOf": [
+            {
+              "typeof": "function"
+            },
+            {
+              "typeof": "function"
+            }
+          ]
+        },
+        "setActiveEnvContribution": {
+          "typeof": "function"
+        },
+        "setEnv": {
+          "typeof": "function"
+        },
+        "setEventListenerTransformer": {
+          "typeof": "function"
+        },
+        "supportEvent": {
+          "type": "boolean"
+        },
+        "supportsMouseEvents": {
+          "type": "boolean"
+        },
+        "supportsPointerEvents": {
+          "type": "boolean"
+        },
+        "supportsTouchEvents": {
+          "type": "boolean"
+        },
+        "updateDom": {
+          "typeof": "function"
+        }
+      },
+      "required": [
+        "addEventListener",
+        "copyToClipBoard",
+        "createCanvas",
+        "createDom",
+        "createOffscreenCanvas",
+        "devicePixelRatio",
+        "dispatchEvent",
+        "env",
+        "getCancelAnimationFrame",
+        "getDocument",
+        "getDynamicCanvasCount",
+        "getElementById",
+        "getElementLeft",
+        "getElementTop",
+        "getElementTopLeft",
+        "getRequestAnimationFrame",
+        "getRootElement",
+        "getSpecifiedCancelAnimationFrame",
+        "getSpecifiedPerformanceRAF",
+        "getSpecifiedRequestAnimationFrame",
+        "getStaticCanvasCount",
+        "hooks",
+        "isChrome",
+        "isImageAnonymous",
+        "isMacOS",
+        "isSafari",
+        "loadArrayBuffer",
+        "loadBlob",
+        "loadImage",
+        "loadJson",
+        "loadSvg",
+        "mapToCanvasPoint",
+        "measureTextMethod",
+        "optimizeVisible",
+        "releaseCanvas",
+        "removeDom",
+        "removeEventListener",
+        "setActiveEnvContribution",
+        "setEnv",
+        "setEventListenerTransformer",
+        "supportEvent",
+        "supportsMouseEvents",
+        "supportsPointerEvents",
+        "supportsTouchEvents",
+        "updateDom"
+      ],
+      "type": "object"
+    },
     "IGlobalMarkThemeByName": {
       "additionalProperties": {
         "$ref": "#/definitions/Partial<IMarkTheme<any>>"
@@ -43818,6 +44045,21 @@
           "$ref": "#/definitions/Partial<IImageAttribute>"
         }
       ]
+    },
+    "IImageSession": {
+      "properties": {
+        "load": {
+          "typeof": "function"
+        },
+        "release": {
+          "typeof": "function"
+        }
+      },
+      "required": [
+        "load",
+        "release"
+      ],
+      "type": "object"
     },
     "IIndicatorItemSpec": {
       "properties": {
@@ -68840,6 +69082,9 @@
             "number"
           ]
         },
+        "imageSession": {
+          "$ref": "#/definitions/IImageSession"
+        },
         "increaseAutoRender": {
           "type": "boolean"
         },
@@ -78913,6 +79158,9 @@
         "getViewBoxTransform": {
           "typeof": "function"
         },
+        "global": {
+          "$ref": "#/definitions/IGlobal"
+        },
         "hasSubView": {
           "typeof": "function"
         },
@@ -80180,7 +80428,7 @@
     },
     "Map<Function,(...args:any[])=>void>": {
       "properties": {
-        "__@toStringTag@12840": {
+        "__@toStringTag@12841": {
           "type": "string"
         },
         "size": {
@@ -80188,14 +80436,14 @@
         }
       },
       "required": [
-        "__@toStringTag@12840",
+        "__@toStringTag@12841",
         "size"
       ],
       "type": "object"
     },
     "Map<number,IGraphicRender>": {
       "properties": {
-        "__@toStringTag@12840": {
+        "__@toStringTag@12841": {
           "type": "string"
         },
         "size": {
@@ -80203,14 +80451,14 @@
         }
       },
       "required": [
-        "__@toStringTag@12840",
+        "__@toStringTag@12841",
         "size"
       ],
       "type": "object"
     },
     "Map<number,{layer:ILayer;group?:IGroup;zIndex:number;drawContribution?:IDrawContribution;}>": {
       "properties": {
-        "__@toStringTag@12840": {
+        "__@toStringTag@12841": {
           "type": "string"
         },
         "size": {
@@ -80218,14 +80466,14 @@
         }
       },
       "required": [
-        "__@toStringTag@12840",
+        "__@toStringTag@12841",
         "size"
       ],
       "type": "object"
     },
     "Map<string,CompiledStateDefinition<IGlyphGraphicAttribute>>": {
       "properties": {
-        "__@toStringTag@12840": {
+        "__@toStringTag@12841": {
           "type": "string"
         },
         "size": {
@@ -80233,14 +80481,14 @@
         }
       },
       "required": [
-        "__@toStringTag@12840",
+        "__@toStringTag@12841",
         "size"
       ],
       "type": "object"
     },
     "Map<string,CompiledStateDefinition<IGroupGraphicAttribute>>": {
       "properties": {
-        "__@toStringTag@12840": {
+        "__@toStringTag@12841": {
           "type": "string"
         },
         "size": {
@@ -80248,14 +80496,14 @@
         }
       },
       "required": [
-        "__@toStringTag@12840",
+        "__@toStringTag@12841",
         "size"
       ],
       "type": "object"
     },
     "Map<string,CompiledStateDefinition<Partial<IGraphicAttribute>>>": {
       "properties": {
-        "__@toStringTag@12840": {
+        "__@toStringTag@12841": {
           "type": "string"
         },
         "size": {
@@ -80263,14 +80511,14 @@
         }
       },
       "required": [
-        "__@toStringTag@12840",
+        "__@toStringTag@12841",
         "size"
       ],
       "type": "object"
     },
     "Map<string,CompiledStateDefinition<Record<string,any>>>": {
       "properties": {
-        "__@toStringTag@12840": {
+        "__@toStringTag@12841": {
           "type": "string"
         },
         "size": {
@@ -80278,14 +80526,14 @@
         }
       },
       "required": [
-        "__@toStringTag@12840",
+        "__@toStringTag@12841",
         "size"
       ],
       "type": "object"
     },
     "Map<string,CompiledStateDefinition<any>>": {
       "properties": {
-        "__@toStringTag@12840": {
+        "__@toStringTag@12841": {
           "type": "string"
         },
         "size": {
@@ -80293,14 +80541,14 @@
         }
       },
       "required": [
-        "__@toStringTag@12840",
+        "__@toStringTag@12841",
         "size"
       ],
       "type": "object"
     },
     "Map<string,Map<number,IGraphicRender>>": {
       "properties": {
-        "__@toStringTag@12840": {
+        "__@toStringTag@12841": {
           "type": "string"
         },
         "size": {
@@ -80308,14 +80556,14 @@
         }
       },
       "required": [
-        "__@toStringTag@12840",
+        "__@toStringTag@12841",
         "size"
       ],
       "type": "object"
     },
     "Map<string|HTMLCanvasElement|HTMLImageElement|IBackgroundConfig,{state:\"loading\"|\"fail\"|\"success\"|\"init\";data?:HTMLCanvasElement|HTMLImageElement;}>": {
       "properties": {
-        "__@toStringTag@12840": {
+        "__@toStringTag@12841": {
           "type": "string"
         },
         "size": {
@@ -80323,14 +80571,14 @@
         }
       },
       "required": [
-        "__@toStringTag@12840",
+        "__@toStringTag@12841",
         "size"
       ],
       "type": "object"
     },
     "Map<string|HTMLElement,{container:string|HTMLElement;dom:any;wrapGroup:any;root?:any;}>": {
       "properties": {
-        "__@toStringTag@12840": {
+        "__@toStringTag@12841": {
           "type": "string"
         },
         "size": {
@@ -80338,14 +80586,14 @@
         }
       },
       "required": [
-        "__@toStringTag@12840",
+        "__@toStringTag@12841",
         "size"
       ],
       "type": "object"
     },
     "Map<string|number,IAnimate>": {
       "properties": {
-        "__@toStringTag@12840": {
+        "__@toStringTag@12841": {
           "type": "string"
         },
         "size": {
@@ -80353,7 +80601,7 @@
         }
       },
       "required": [
-        "__@toStringTag@12840",
+        "__@toStringTag@12841",
         "size"
       ],
       "type": "object"
@@ -104596,34 +104844,34 @@
     },
     "Promise<FontFaceSet>": {
       "properties": {
-        "__@toStringTag@12840": {
+        "__@toStringTag@12841": {
           "type": "string"
         }
       },
       "required": [
-        "__@toStringTag@12840"
+        "__@toStringTag@12841"
       ],
       "type": "object"
     },
     "Promise<ServiceWorkerRegistration>": {
       "properties": {
-        "__@toStringTag@12840": {
+        "__@toStringTag@12841": {
           "type": "string"
         }
       },
       "required": [
-        "__@toStringTag@12840"
+        "__@toStringTag@12841"
       ],
       "type": "object"
     },
     "Promise<any>": {
       "properties": {
-        "__@toStringTag@12840": {
+        "__@toStringTag@12841": {
           "type": "string"
         }
       },
       "required": [
-        "__@toStringTag@12840"
+        "__@toStringTag@12841"
       ],
       "type": "object"
     },
@@ -118691,7 +118939,7 @@
     },
     "Set<IGraphic<Partial<IGraphicAttribute>>>": {
       "properties": {
-        "__@toStringTag@12840": {
+        "__@toStringTag@12841": {
           "type": "string"
         },
         "size": {
@@ -118699,14 +118947,14 @@
         }
       },
       "required": [
-        "__@toStringTag@12840",
+        "__@toStringTag@12841",
         "size"
       ],
       "type": "object"
     },
     "Set<SharedStateScope<IGlyphGraphicAttribute>>": {
       "properties": {
-        "__@toStringTag@12840": {
+        "__@toStringTag@12841": {
           "type": "string"
         },
         "size": {
@@ -118714,14 +118962,14 @@
         }
       },
       "required": [
-        "__@toStringTag@12840",
+        "__@toStringTag@12841",
         "size"
       ],
       "type": "object"
     },
     "Set<SharedStateScope<IGroupGraphicAttribute>>": {
       "properties": {
-        "__@toStringTag@12840": {
+        "__@toStringTag@12841": {
           "type": "string"
         },
         "size": {
@@ -118729,14 +118977,14 @@
         }
       },
       "required": [
-        "__@toStringTag@12840",
+        "__@toStringTag@12841",
         "size"
       ],
       "type": "object"
     },
     "Set<SharedStateScope<Partial<IGraphicAttribute>>>": {
       "properties": {
-        "__@toStringTag@12840": {
+        "__@toStringTag@12841": {
           "type": "string"
         },
         "size": {
@@ -118744,14 +118992,14 @@
         }
       },
       "required": [
-        "__@toStringTag@12840",
+        "__@toStringTag@12841",
         "size"
       ],
       "type": "object"
     },
     "Set<SharedStateScope<any>>": {
       "properties": {
-        "__@toStringTag@12840": {
+        "__@toStringTag@12841": {
           "type": "string"
         },
         "size": {
@@ -118759,7 +119007,7 @@
         }
       },
       "required": [
-        "__@toStringTag@12840",
+        "__@toStringTag@12841",
         "size"
       ],
       "type": "object"

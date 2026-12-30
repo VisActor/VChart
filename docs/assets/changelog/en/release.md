@@ -1,3 +1,27 @@
+# v2.2.3
+
+2026-12-30
+
+**🐛 Bug Fixes**
+
+- **@visactor/vchart**: Guard spec transforms and parser options against prototype pollution, and sanitize tooltip SVG HTML generation and quote escaping. (#4780)
+- **@visactor/vutils-extension**: Prevent prototype pollution in `setProperty`. (#4780)
+- **@visactor/vchart**: Upgrade VUtil packages to `~1.0.30` and VRender packages to `1.1.20`. (#4781)
+- **@visactor/vchart**: Fix radar radius axis default visibility overriding theme visibility (`#3371`). (#4759)
+- **@visactor/vchart**: Fix waterfall stack labels ignoring `formatter` configuration (`#4487`). (#4752)
+- **@visactor/vchart**: Fix circular progress charts ignoring `maxValue` while preserving explicit angular axis max precedence (`#3037`). (#4757)
+- **@visactor/vchart**: Fix sankey legend filtering by name or group clearing the entire chart (`#4584`). (#4747)
+- **@visactor/vchart**: Fix continuous legend retaining stale domain after global color scale updates (`#4587`). (#4746)
+- **@visactor/vchart**: Fix word-cloud shape relayout overlap (`#4591`) and upgrade VRender (`#4622`). (#4743, #4744)
+
+**⚡ Performance Improvements**
+
+- **@visactor/vchart**: Optimize multi-region brush performance. (#4777)
+
+**Full Changelog**: https://github.com/VisActor/VChart/compare/v2.2.2...v2.2.3
+
+[more detail about v2.2.3](https://github.com/VisActor/VChart/releases/tag/v2.2.3)
+
 # v2.2.2
 
 2026-11-11
