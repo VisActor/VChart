@@ -51,7 +51,7 @@ export function dataToDataView(data: DataView | IDataValues, dataSet: DataSet, s
   }
 
   const { id, values = [], fromDataIndex, fromDataId, transforms = [] } = data;
-  const parser = (data.parser ? cloneDeep(stripUnsafeKeys(data.parser)) : { clone: true }) as IParserOptions;
+  const parser = (data.parser ? stripUnsafeKeys(data.parser) : { clone: true }) as IParserOptions;
   const fields = cloneDeep(data.fields);
   // set parser.clone default value to true
   parser.clone = !(parser.clone === false);
@@ -128,7 +128,7 @@ export function updateDataViewInData(dataView: DataView, data: IDataValues, forc
   if (data.fields) {
     dataView.setFields(data.fields as any, forceMerge);
   }
-  const safeParser = data.parser ? cloneDeep(stripUnsafeKeys(data.parser)) : data.parser;
+  const safeParser = data.parser ? stripUnsafeKeys(data.parser) : data.parser;
   dataView.parseNewData(data.values, safeParser as any);
 }
 

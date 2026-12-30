@@ -44,7 +44,7 @@ export function specTransform(
     const result: any = {};
     for (const key in spec as any) {
       if (Object.prototype.hasOwnProperty.call(spec, key)) {
-        if (UNSAFE_KEYS.has(key)) {
+        if (key === '__proto__') {
           continue;
         }
         // todo 特殊处理怎样更合理?
@@ -81,7 +81,7 @@ export function functionTransform(value: unknown, registry: IFunctionTransformRe
     const result: any = {};
     for (const key in value as any) {
       if (Object.prototype.hasOwnProperty.call(value, key)) {
-        if (UNSAFE_KEYS.has(key)) {
+        if (key === '__proto__') {
           continue;
         }
         result[key] = functionTransform((value as any)[key], registry);
