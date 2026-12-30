@@ -76,4 +76,54 @@ describe('DomTooltipHandler', () => {
     expect(titleDom.textContent).toBe(title);
     expect(titleDom.querySelector('img')).toBeNull();
   });
+
+  it('sanitizes shapeSize, shapeFill, shapeStroke, shapeLineWidth and gradient fields in tooltip shape svg', () => {
+    const handler = createHandler({}, container) as any;
+
+    handler.initRootDom();
+    handler._updateDomStringByCol({
+      title: { value: 't' },
+      content: [
+        {
+          hasShape: true,
+          shapeType: 'circle',
+          key: 'k',
+          value: 'v',
+          shapeSize: '8"><img src=x onerror="window.__xss=1">',
+          shapeFill: 'red" onmouseover="window.__xss=2',
+          shapeStroke: 'blue" onclick="window.__xss=3',
+          shapeLineWidth: '2" onload="window.__xss=4'
+        },
+        {
+          hasShape: true,
+          shapeType: 'circle',
+          key: 'g',
+          value: 'v2',
+          shapeSize: '10"><svg onload="window.__xss=5">',
+          shapeFill: {
+            gradient: 'linear',
+            x0: '0" onload="window.__xss=6',
+            y0: 0,
+            x1: 1,
+            y1: 1,
+            stops: [{ offset: '0" onmouseover="window.__xss=7', color: 'red" onclick="window.__xss=8' }]
+          }
+        }
+      ]
+    });
+
+    expect(container.querySelector('img')).toBeNull();
+    const svgs = container.querySelectorAll('svg');
+    expect(svgs.length).toBe(2);
+    expect(svgs[0].getAttribute('width')).toBe('8');
+    expect(svgs[0].getAttribute('height')).toBe('8');
+    expect(svgs[0].querySelector('path')?.getAttribute('onmouseover')).toBeNull();
+    expect(svgs[0].querySelector('path')?.getAttribute('onclick')).toBeNull();
+    expect(svgs[0].querySelector('path')?.getAttribute('onload')).toBeNull();
+    expect(svgs[1].getAttribute('width')).toBe('8');
+    expect(svgs[1].getAttribute('onload')).toBeNull();
+    const stop = svgs[1].querySelector('stop');
+    expect(stop?.getAttribute('onmouseover')).toBeNull();
+    expect(stop?.getAttribute('onclick')).toBeNull();
+  });
 });

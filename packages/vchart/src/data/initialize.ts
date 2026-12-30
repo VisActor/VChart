@@ -1,5 +1,6 @@
 import { warn } from '../util/debug';
-import { isString, cloneDeep } from '@visactor/vutils';
+import { stripUnsafeKeys } from '../util/spec/transform';
+import { isPlainObject, isString, cloneDeep } from '@visactor/vutils';
 // eslint-disable-next-line no-duplicate-imports
 import { DataSet, DataView } from '@visactor/vdataset';
 import type { IDataViewOptions, IFields, ITransformOptions } from '@visactor/vdataset';
@@ -50,7 +51,7 @@ export function dataToDataView(data: DataView | IDataValues, dataSet: DataSet, s
   }
 
   const { id, values = [], fromDataIndex, fromDataId, transforms = [] } = data;
-  const parser = (data.parser ? cloneDeep(data.parser) : { clone: true }) as IParserOptions;
+  const parser = (data.parser ? stripUnsafeKeys(data.parser) : { clone: true }) as IParserOptions;
   const fields = cloneDeep(data.fields);
   // set parser.clone default value to true
   parser.clone = !(parser.clone === false);
@@ -107,7 +108,11 @@ export function dataToDataView(data: DataView | IDataValues, dataSet: DataSet, s
     if (transforms && transforms.length) {
       transforms.forEach((transform: ITransformOptions) => {
         if (dataSet.getTransform(transform.type)) {
-          dataView.transform(transform);
+          const safeTransform =
+            transform.options && isPlainObject(transform.options)
+              ? { ...transform, options: stripUnsafeKeys(transform.options) }
+              : transform;
+          dataView.transform(safeTransform);
         }
       });
     }
@@ -123,7 +128,8 @@ export function updateDataViewInData(dataView: DataView, data: IDataValues, forc
   if (data.fields) {
     dataView.setFields(data.fields as any, forceMerge);
   }
-  dataView.parseNewData(data.values, data.parser as any);
+  const safeParser = data.parser ? stripUnsafeKeys(data.parser) : data.parser;
+  dataView.parseNewData(data.values, safeParser as any);
 }
 
 export enum TransformLevel {
