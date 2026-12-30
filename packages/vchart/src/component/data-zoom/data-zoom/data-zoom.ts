@@ -95,11 +95,13 @@ export class DataZoom<T extends IDataZoomSpec = IDataZoomSpec> extends DataFilte
       } else {
         const axis = this._relatedAxisComponent as CartesianAxis<any>;
 
-        const startValue = statePointToData(start, this._stateScale, isReverse(axis, this._isHorizontal));
-        const endValue = statePointToData(end, this._stateScale, isReverse(axis, this._isHorizontal));
+        let startValue = statePointToData(start, this._stateScale, isReverse(axis, this._isHorizontal));
+        let endValue = statePointToData(end, this._stateScale, isReverse(axis, this._isHorizontal));
         if (!isValid(startValue) || !isValid(endValue)) {
           return;
         }
+        this._updateWindowFromInteraction(start, end);
+        [startValue, endValue] = this._resolveWindowValues(startValue, endValue);
         this._start = start;
         this._end = end;
         const hasChange = isFunction(this._spec.updateDataAfterChange)
@@ -122,12 +124,8 @@ export class DataZoom<T extends IDataZoomSpec = IDataZoomSpec> extends DataFilte
     }
   }
 
-  protected _handleDataCollectionChange() {
-    const data = this._data.getDataView();
-    data.reRunAllTransform();
-    // 数据更新后，重新计算scale的domain和range，保证datazoom组件的预览图和数据保持一致
-    this._initAfterLayout();
-
+  protected _updateComponentFromData() {
+    this._previewStateScale = null;
     const domain = this._computeDomainOfValueScale();
 
     if (domain) {
@@ -136,10 +134,10 @@ export class DataZoom<T extends IDataZoomSpec = IDataZoomSpec> extends DataFilte
       }
       this._valueScale.domain(domain);
       this._updateValueScaleRange();
-
-      if (this._component) {
-        this._createOrUpdateComponent(true);
-      }
+    }
+    // 空数据也需要清除预览并同步手柄，不能依赖轴域变化触发的重新布局。
+    if (this._component) {
+      this._createOrUpdateComponent();
     }
   }
   /*** end: init event and event dispatch ***/
@@ -453,9 +451,6 @@ export class DataZoom<T extends IDataZoomSpec = IDataZoomSpec> extends DataFilte
       delayType: spec.delayType,
       delayTime: isValid(spec.delayType) ? spec.delayTime ?? 30 : 0,
       realTime: spec.realTime ?? true,
-      previewData: isNeedPreview && this._data.getLatestData(),
-      previewPointsX: isNeedPreview && this._dataToPositionX,
-      previewPointsY: isNeedPreview && this._dataToPositionY,
       tolerance: this._spec.tolerance,
       isReverse: isReverse(this._relatedAxisComponent as CartesianAxis<any>, this._isHorizontal),
       ...(this._getComponentAttrs(isNeedPreview) as any)
@@ -475,7 +470,7 @@ export class DataZoom<T extends IDataZoomSpec = IDataZoomSpec> extends DataFilte
     };
   }
 
-  protected _createOrUpdateComponent(changeData?: boolean) {
+  protected _createOrUpdateComponent() {
     if (this._visible) {
       const xScale = this._isHorizontal ? this._stateScale : this._valueScale;
       const yScale = this._isHorizontal ? this._valueScale : this._stateScale;
@@ -483,32 +478,23 @@ export class DataZoom<T extends IDataZoomSpec = IDataZoomSpec> extends DataFilte
         this._isScaleValid(xScale) && this._isScaleValid(yScale) && this._spec.showBackgroundChart !== false;
       const attrs = this._getAttrs(isNeedPreview);
 
-      const axis = this._relatedAxisComponent as CartesianAxis<any>;
+      const previewData = this._data.getLatestData();
 
       if (this._component) {
+        this._component.setPreviewData(previewData);
         this._component.setAttributes(attrs);
-        if (changeData) {
-          this._component.setPreviewData(this._data.getDataView().latestData);
-          if (isNeedPreview) {
-            if (this._isHorizontal) {
-              this._component.setPreviewPointsY1(this._dataToPositionY2);
-            } else {
-              this._component.setPreviewPointsX1(this._dataToPositionX2);
-            }
-            this._component.setStatePointToData((state: number) =>
-              statePointToData(state, this._stateScale, isReverse(axis, this._isHorizontal))
-            );
-          }
-        }
       } else {
+        const axis = this._relatedAxisComponent as CartesianAxis<any>;
         const container = this.getContainer();
         this._component = new DataZoomComponent(attrs);
-        this._component.setPreviewData(this._data.getDataView().latestData);
+        this._component.setPreviewData(previewData);
+        this._component.setPreviewPointsX(this._dataToPositionX);
+        this._component.setPreviewPointsY(this._dataToPositionY);
 
         if (this._isHorizontal) {
-          isNeedPreview && this._component.setPreviewPointsY1(this._dataToPositionY2);
+          this._component.setPreviewPointsY1(this._dataToPositionY2);
         } else {
-          isNeedPreview && this._component.setPreviewPointsX1(this._dataToPositionX2);
+          this._component.setPreviewPointsX1(this._dataToPositionX2);
         }
         this._component.setStatePointToData((state: number) =>
           statePointToData(state, this._stateScale, isReverse(axis, this._isHorizontal))
