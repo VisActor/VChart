@@ -1,0 +1,10 @@
+{
+  "changes": [
+    {
+      "packageName": "@visactor/vutils-extension",
+      "comment": "fix(vutils-extension): prevent prototype pollution in setProperty (#4780) and upgrade @visactor/vutils and @visactor/vdataset to ~1.0.30.",
+      "type": "patch"
+    }
+  ],
+  "packageName": "@visactor/vutils-extension"
+}

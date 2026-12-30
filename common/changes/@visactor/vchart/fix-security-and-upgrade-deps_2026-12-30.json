@@ -1,0 +1,10 @@
+{
+  "changes": [
+    {
+      "packageName": "@visactor/vchart",
+      "comment": "fix(vchart): 防护配置层原型链污染与 tooltip SVG XSS（#4780），并升级 VUtil 依赖至 ~1.0.30、VRender 依赖至 1.1.20。",
+      "type": "patch"
+    }
+  ],
+  "packageName": "@visactor/vchart"
+}

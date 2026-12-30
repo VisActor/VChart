@@ -125,16 +125,16 @@
     "@playwright/test": "1.63.0"
   },
   "dependencies": {
-    "@visactor/vutils": "~1.0.29",
-    "@visactor/vdataset": "~1.0.29",
-    "@visactor/vscale": "~1.0.29",
-    "@visactor/vlayouts": "~1.0.29",
+    "@visactor/vutils": "~1.0.30",
+    "@visactor/vdataset": "~1.0.30",
+    "@visactor/vscale": "~1.0.30",
+    "@visactor/vlayouts": "~1.0.30",
     "@visactor/vutils-extension": "workspace:2.2.2",
-    "@visactor/vrender": "1.1.16",
-    "@visactor/vrender-core": "1.1.16",
-    "@visactor/vrender-kits": "1.1.16",
-    "@visactor/vrender-components": "1.1.16",
-    "@visactor/vrender-animate": "1.1.16"
+    "@visactor/vrender": "1.1.20",
+    "@visactor/vrender-core": "1.1.20",
+    "@visactor/vrender-kits": "1.1.20",
+    "@visactor/vrender-components": "1.1.20",
+    "@visactor/vrender-animate": "1.1.20"
   },
   "publishConfig": {
     "access": "public",
