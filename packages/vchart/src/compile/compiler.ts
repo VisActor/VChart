@@ -184,6 +184,13 @@ export class Compiler implements ICompiler {
       this._releaseVRenderAppRef = resolvedApp.releaseAppRef;
       this._option.runtimePluginInstallers?.forEach(install => install(resolvedApp.app));
 
+      const hasOwn = Object.prototype.hasOwnProperty;
+      const enableHtmlAttribute = hasOwn.call(this._option, 'enableHtmlAttribute')
+        ? this._option.enableHtmlAttribute
+        : undefined;
+      const ReactDOM = hasOwn.call(this._option, 'ReactDOM') ? this._option.ReactDOM : undefined;
+      const renderHooks = hasOwn.call(this._option, 'renderHooks') ? this._option.renderHooks : undefined;
+
       try {
         // Canvas view binding is stage-scoped. Keep it out of app envParams so
         // one app can safely host multiple VChart/VTable stages in Lynx pages.
@@ -205,7 +212,7 @@ export class Compiler implements ICompiler {
           autoRender: true,
           ticker: this._option.ticker,
           pluginList: this._option.pluginList,
-          enableHtmlAttribute: this._option.enableHtmlAttribute,
+          enableHtmlAttribute,
           optimize: this._option.optimize,
           supportsTouchEvents: this._option.supportsTouchEvents,
           supportsPointerEvents: this._option.supportsPointerEvents,
@@ -213,9 +220,9 @@ export class Compiler implements ICompiler {
             clickInterval: clickInterval,
             autoPreventDefault: autoPreventDefault
           },
-          ReactDOM: this._option.ReactDOM,
+          ReactDOM,
           autoRefresh: isValid(autoRefreshDpr) ? autoRefreshDpr : !isValid(dpr),
-          ...(this._option.renderHooks ?? {})
+          ...(renderHooks ?? {})
         }) as unknown as IStage;
       } catch (error) {
         this._releaseVRenderAppRef?.();

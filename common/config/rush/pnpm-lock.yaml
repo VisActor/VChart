@@ -19,16 +19,16 @@ importers:
         specifier: 2.46.1
         version: 2.46.1(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@visactor/openinula-vchart':
-        specifier: workspace:2.2.2
+        specifier: workspace:2.2.3
         version: link:../packages/openinula-vchart
       '@visactor/react-vchart':
-        specifier: workspace:2.2.2
+        specifier: workspace:2.2.3
         version: link:../packages/react-vchart
       '@visactor/vchart':
-        specifier: workspace:2.2.2
+        specifier: workspace:2.2.3
         version: link:../packages/vchart
       '@visactor/vchart-extension':
-        specifier: workspace:2.2.2
+        specifier: workspace:2.2.3
         version: link:../packages/vchart-extension
       '@visactor/vchart-theme':
         specifier: ~1.6.6
@@ -37,11 +37,11 @@ importers:
         specifier: 1.2.4-alpha.5
         version: 1.2.4-alpha.5
       '@visactor/vrender':
-        specifier: 1.1.15
-        version: 1.1.15
+        specifier: 1.1.20
+        version: 1.1.20
       '@visactor/vrender-kits':
-        specifier: 1.1.15
-        version: 1.1.15
+        specifier: 1.1.20
+        version: 1.1.20
       '@visactor/vtable':
         specifier: 1.19.0-alpha.0
         version: 1.19.0-alpha.0
@@ -55,8 +55,8 @@ importers:
         specifier: 1.19.0-alpha.0
         version: 1.19.0-alpha.0
       '@visactor/vutils':
-        specifier: ~1.0.28
-        version: 1.0.28
+        specifier: ~1.0.30
+        version: 1.0.30
       axios:
         specifier: ^1.4.0
         version: 1.19.0
@@ -200,20 +200,20 @@ importers:
   ../../packages/openinula-vchart:
     dependencies:
       '@visactor/vchart':
-        specifier: workspace:2.2.2
+        specifier: workspace:2.2.3
         version: link:../vchart
       '@visactor/vchart-extension':
-        specifier: workspace:2.2.2
+        specifier: workspace:2.2.3
         version: link:../vchart-extension
       '@visactor/vrender-core':
-        specifier: 1.1.15
-        version: 1.1.15
+        specifier: 1.1.20
+        version: 1.1.20
       '@visactor/vrender-kits':
-        specifier: 1.1.15
-        version: 1.1.15
+        specifier: 1.1.20
+        version: 1.1.20
       '@visactor/vutils':
-        specifier: ~1.0.28
-        version: 1.0.28
+        specifier: ~1.0.30
+        version: 1.0.30
       react-is:
         specifier: ^18.2.0
         version: 18.3.1
@@ -291,20 +291,20 @@ importers:
   ../../packages/react-vchart:
     dependencies:
       '@visactor/vchart':
-        specifier: workspace:2.2.2
+        specifier: workspace:2.2.3
         version: link:../vchart
       '@visactor/vchart-extension':
-        specifier: workspace:2.2.2
+        specifier: workspace:2.2.3
         version: link:../vchart-extension
       '@visactor/vrender-core':
-        specifier: 1.1.15
-        version: 1.1.15
+        specifier: 1.1.20
+        version: 1.1.20
       '@visactor/vrender-kits':
-        specifier: 1.1.15
-        version: 1.1.15
+        specifier: 1.1.20
+        version: 1.1.20
       '@visactor/vutils':
-        specifier: ~1.0.28
-        version: 1.0.28
+        specifier: ~1.0.30
+        version: 1.0.30
       react-is:
         specifier: ^18.2.0
         version: 18.3.1
@@ -391,10 +391,10 @@ importers:
   ../../packages/taro-vchart:
     dependencies:
       '@visactor/vchart':
-        specifier: workspace:2.2.2
+        specifier: workspace:2.2.3
         version: link:../vchart
       '@visactor/vchart-extension':
-        specifier: workspace:2.2.2
+        specifier: workspace:2.2.3
         version: link:../vchart-extension
     devDependencies:
       '@babel/core':
@@ -526,34 +526,34 @@ importers:
   ../../packages/vchart:
     dependencies:
       '@visactor/vdataset':
-        specifier: ~1.0.28
-        version: 1.0.28
+        specifier: ~1.0.30
+        version: 1.0.30
       '@visactor/vlayouts':
-        specifier: ~1.0.28
-        version: 1.0.28
+        specifier: ~1.0.30
+        version: 1.0.30
       '@visactor/vrender':
-        specifier: 1.1.15
-        version: 1.1.15
+        specifier: 1.1.20
+        version: 1.1.20
       '@visactor/vrender-animate':
-        specifier: 1.1.15
-        version: 1.1.15
+        specifier: 1.1.20
+        version: 1.1.20
       '@visactor/vrender-components':
-        specifier: 1.1.15
-        version: 1.1.15
+        specifier: 1.1.20
+        version: 1.1.20
       '@visactor/vrender-core':
-        specifier: 1.1.15
-        version: 1.1.15
+        specifier: 1.1.20
+        version: 1.1.20
       '@visactor/vrender-kits':
-        specifier: 1.1.15
-        version: 1.1.15
+        specifier: 1.1.20
+        version: 1.1.20
       '@visactor/vscale':
-        specifier: ~1.0.28
-        version: 1.0.28
+        specifier: ~1.0.30
+        version: 1.0.30
       '@visactor/vutils':
-        specifier: ~1.0.28
-        version: 1.0.28
+        specifier: ~1.0.30
+        version: 1.0.30
       '@visactor/vutils-extension':
-        specifier: workspace:2.2.2
+        specifier: workspace:2.2.3
         version: link:../vutils-extension
     devDependencies:
       '@esbuild-plugins/node-globals-polyfill':
@@ -692,29 +692,29 @@ importers:
   ../../packages/vchart-extension:
     dependencies:
       '@visactor/vchart':
-        specifier: workspace:2.2.2
+        specifier: workspace:2.2.3
         version: link:../vchart
       '@visactor/vdataset':
-        specifier: ~1.0.28
-        version: 1.0.28
+        specifier: ~1.0.30
+        version: 1.0.30
       '@visactor/vlayouts':
-        specifier: ~1.0.28
-        version: 1.0.28
+        specifier: ~1.0.30
+        version: 1.0.30
       '@visactor/vrender-animate':
-        specifier: 1.1.15
-        version: 1.1.15
+        specifier: 1.1.20
+        version: 1.1.20
       '@visactor/vrender-components':
-        specifier: 1.1.15
-        version: 1.1.15
+        specifier: 1.1.20
+        version: 1.1.20
       '@visactor/vrender-core':
-        specifier: 1.1.15
-        version: 1.1.15
+        specifier: 1.1.20
+        version: 1.1.20
       '@visactor/vrender-kits':
-        specifier: 1.1.15
-        version: 1.1.15
+        specifier: 1.1.20
+        version: 1.1.20
       '@visactor/vutils':
-        specifier: ~1.0.28
-        version: 1.0.28
+        specifier: ~1.0.30
+        version: 1.0.30
     devDependencies:
       '@internal/bundler':
         specifier: workspace:*
@@ -744,8 +744,8 @@ importers:
         specifier: ^18.0.0
         version: 18.3.7(@types/react@18.3.31)
       '@visactor/vscale':
-        specifier: ~1.0.28
-        version: 1.0.28
+        specifier: ~1.0.30
+        version: 1.0.30
       '@vitejs/plugin-react':
         specifier: 3.1.0
         version: 3.1.0(vite@3.2.6(@types/node@20.14.10)(less@4.1.3)(sass@1.32.11)(stylus@0.54.8)(sugarss@2.0.0)(terser@5.17.1))
@@ -846,8 +846,8 @@ importers:
   ../../packages/vchart-statplots:
     dependencies:
       '@visactor/vutils':
-        specifier: ~1.0.28
-        version: 1.0.28
+        specifier: ~1.0.30
+        version: 1.0.30
     devDependencies:
       '@internal/bundler':
         specifier: workspace:*
@@ -877,7 +877,7 @@ importers:
         specifier: 2019.6.4
         version: 2019.6.4
       '@visactor/vchart':
-        specifier: workspace:2.2.2
+        specifier: workspace:2.2.3
         version: link:../vchart
       ajv:
         specifier: ^8.12.0
@@ -916,11 +916,11 @@ importers:
   ../../packages/vutils-extension:
     dependencies:
       '@visactor/vdataset':
-        specifier: ~1.0.28
-        version: 1.0.28
+        specifier: ~1.0.30
+        version: 1.0.30
       '@visactor/vutils':
-        specifier: ~1.0.28
-        version: 1.0.28
+        specifier: ~1.0.30
+        version: 1.0.30
     devDependencies:
       '@internal/bundler':
         specifier: workspace:*
@@ -1073,10 +1073,10 @@ importers:
   ../../tools/bugserver-trigger:
     dependencies:
       '@visactor/vchart':
-        specifier: workspace:2.2.2
+        specifier: workspace:2.2.3
         version: link:../../packages/vchart
       '@visactor/vchart-extension':
-        specifier: workspace:2.2.2
+        specifier: workspace:2.2.3
         version: link:../../packages/vchart-extension
     devDependencies:
       '@internal/bundler':
@@ -1181,6 +1181,9 @@ importers:
       debug:
         specifier: 4.3.4
         version: 4.3.4(supports-color@9.4.0)
+      esbuild:
+        specifier: 0.15.18
+        version: 0.15.18
       fs-extra:
         specifier: 10.1.0
         version: 10.1.0
@@ -1339,20 +1342,20 @@ importers:
   ../../tools/story-player:
     dependencies:
       '@visactor/vchart':
-        specifier: workspace:2.2.2
+        specifier: workspace:2.2.3
         version: link:../../packages/vchart
       '@visactor/vrender':
-        specifier: 1.1.15
-        version: 1.1.15
+        specifier: 1.1.20
+        version: 1.1.20
       '@visactor/vrender-core':
-        specifier: 1.1.15
-        version: 1.1.15
+        specifier: 1.1.20
+        version: 1.1.20
       '@visactor/vrender-kits':
-        specifier: 1.1.15
-        version: 1.1.15
+        specifier: 1.1.20
+        version: 1.1.20
       '@visactor/vutils':
-        specifier: ~1.0.28
-        version: 1.0.28
+        specifier: ~1.0.30
+        version: 1.0.30
     devDependencies:
       '@internal/bundler':
         specifier: workspace:*
@@ -3151,11 +3154,11 @@ packages:
   '@visactor/vdataset@0.18.18':
     resolution: {integrity: sha512-lye23zpineMKV42JmuJaOY3fgl7aWhyDIwK9dWooqZzP14AFukPoK7ZvUeuKZihLrHxqtCg2VWEjovnh9O1RUg==}
 
-  '@visactor/vdataset@1.0.28':
-    resolution: {integrity: sha512-MYSXDKUkNToaheTFiaeV0eyD6Gv3LxiUG2juxuLlpz2WSsTtEbK2qkr3TZ5rynAbHRLwqH0BZUOzl9Th9cMC8Q==}
+  '@visactor/vdataset@1.0.30':
+    resolution: {integrity: sha512-oU3ZPFlThLFQDlaN2ruOCHSx3Rj0HVaDqgS+SshplnLZ30ZcGj/GpUxcS3n/DiVdBokwhHj1BH2wX/sa449IBQ==}
 
-  '@visactor/vlayouts@1.0.28':
-    resolution: {integrity: sha512-GTlL/1N/y5ZY/Yr0KK2d1BGZdhJI2cEziSaNnZPLs4VTVZk7Bb0mG8Nh7qbUggmn7DmXSqjWYsX3rOXLqOefyw==}
+  '@visactor/vlayouts@1.0.30':
+    resolution: {integrity: sha512-94uGW4DDzh1QpezmGFY+l6vzWNP3Gk1EqucrdDQYB/L243EvCHnWodOE/0v+AqevsCIiPKN5eYFr5CADIbzioQ==}
 
   '@visactor/vmind@1.2.4-alpha.5':
     resolution: {integrity: sha512-8Z/MFLN0bMLUMofurQ4175AHA5+Yln9CwA6ub1pMzsa+xTjGKALj3D7SseHUi4LSKSB3UGFwckqhKlKynrOfsA==}
@@ -3163,35 +3166,35 @@ packages:
   '@visactor/vrender-animate@1.0.0-alpha.18':
     resolution: {integrity: sha512-9kTtvp1ef+1t+AtUiza6A7qBQP7SmvOu3/ILGrqs/HGdZVj1XGjbYvD/X/zwKJ3LEb7gGV5fa8x95e4czTvRSA==}
 
-  '@visactor/vrender-animate@1.1.15':
-    resolution: {integrity: sha512-Swbg0OBmU5JjdDKzL2vVSNUSb4zPGt/jbl67G1SnjmbMDVOPle+/cI6wCpzqTA/pmgcdQM48AMO7GCCtVAtDFA==}
+  '@visactor/vrender-animate@1.1.20':
+    resolution: {integrity: sha512-5A766+4OWG8qU4UdtSBgGyTazve3KRYXSQDMZIoOK3erjm7ycXZJkhrD6UAIWQK5Wjs03SVwwobuVGtxlfBgpQ==}
 
   '@visactor/vrender-components@1.0.0-alpha.18':
     resolution: {integrity: sha512-7Euq+ZfswL74n2pgkaqZSsPxoSa5SPIGyXatN1eUrdzM2Z0kX6U0RcJg01fctvRs4op6WhcecRLqGvnHcBeb9Q==}
 
-  '@visactor/vrender-components@1.1.15':
-    resolution: {integrity: sha512-GFkl3daturDqeNQoJS6RoKnkaxwNowhaAXL0mOWF5GKSlhcZYcAUSBbvd6NQcOQrG31sETMRyQza9kFy1jctkA==}
+  '@visactor/vrender-components@1.1.20':
+    resolution: {integrity: sha512-fjNsJWrOoL9Uu/OjuTRx4g2JHp+9yNv4demqxsmVH8xjbP+unLKnVNwjumEcEPVxHhyHXoHx7okmgO04wuzXlA==}
 
   '@visactor/vrender-core@1.0.0-alpha.18':
     resolution: {integrity: sha512-0ihtNvCyNkOsWPFgRqowHzq0IcQgS2Wl/nPpKbVtxWKveenwlhA+ZKoQvam6VJyBY7jeNe1pROy0mJMDyVAJQw==}
 
-  '@visactor/vrender-core@1.1.15':
-    resolution: {integrity: sha512-PuvnoK00AaQobtSURFZJpqMvP43ng9Kl/VlljlqUuaOThtZf+/8rZrGQSp1HdbLgagp5m2kNC4GiYFbuyucSJg==}
+  '@visactor/vrender-core@1.1.20':
+    resolution: {integrity: sha512-ujJEwldjk3V97TK2OCy02xlmN7AIq+tmTSo0IPSapD07bUtR8nlcJFbDTnj/zxFQo1yAX8BItF02Co/sQEdRmg==}
 
   '@visactor/vrender-kits@1.0.0-alpha.18':
     resolution: {integrity: sha512-Tvolkq+4G8qiPFZo0Aj8M//Yr6jR2h8FNkFEyWM9gbQbEiTkjpmHAJOYnoSsaPtPrcMSlG4EhJSFDk6ymANHVg==}
 
-  '@visactor/vrender-kits@1.1.15':
-    resolution: {integrity: sha512-BMBrc9WRFMeg3FzoerhC6DtWlB9/WQxRE/3NIT0/h4nP65bE/VCdk4+jh8CLHITNL1zJ+9t4oFtjSJhVHe331Q==}
+  '@visactor/vrender-kits@1.1.20':
+    resolution: {integrity: sha512-uW3XPpogLfKEvGzjrU7TgFFTuEL9BS07oPDJ5JwGGXc/R6bd4iBIkLj+sRhKjSZkug6j1m25U42LV24Q6bnWpA==}
 
-  '@visactor/vrender@1.1.15':
-    resolution: {integrity: sha512-tB/1SEUv7ysHTB4ri5JnuA8mEeu1kjBZzCzemJ/TJiGyBoYMIBVxB2rn4qTXmQH7J9ifqV7yh2vOwHW0GGRyTA==}
+  '@visactor/vrender@1.1.20':
+    resolution: {integrity: sha512-gAqW6tbbD+iGh9Pxrs3hBcjZz59XR3WOPaUtHoNhEOmoCdIwuu85spK2wF5TmLgWiOA5mB1wDQEFRiQ+TJAe9A==}
 
   '@visactor/vscale@0.18.18':
     resolution: {integrity: sha512-iRG4kv+5Fv4KX3AxEfV95XU3I6OmF0QizyAhqHxKa7L1MaT+MRvDDk5zHWf1E8gialLbL2xDe3GnT6g/4u5jhA==}
 
-  '@visactor/vscale@1.0.28':
-    resolution: {integrity: sha512-VT0mQ1L5gE6cpeaJKVmy8+RdOpVcT0wSRsbDyV1aK026Jt3cTm656A+tcY/iKCbQZu/mYw2d7wWCPYs708pAtA==}
+  '@visactor/vscale@1.0.30':
+    resolution: {integrity: sha512-mkxS2YSd3ZaXz7/onWzvQX/5gw4R7R6g4Xx68tyuVrOq0LWZwHsAUfu0Pt1pu8zl5of7MyWOYH18IRcfmXNYTA==}
 
   '@visactor/vscale@1.0.4':
     resolution: {integrity: sha512-mXuX0gbQ5dmsU+dOfrDfFT45ijTZrFh1wYeIY44cdMhFo4v+tVdeihN0F+3CEI7oSZiZENbpJ7dXvxnu04xG/g==}
@@ -3220,8 +3223,8 @@ packages:
   '@visactor/vutils@0.19.7':
     resolution: {integrity: sha512-1SSnkZgX1p/rSVIFEibrpN6rDdLfdETSI6lJI5JwV8I2paluM1mqz3jEeT3McmWygd/wyUVKAyoRxGXFKAsKEw==}
 
-  '@visactor/vutils@1.0.28':
-    resolution: {integrity: sha512-pUPc/qd3sIGeLKXzeyHFOouVmlWWqKS6M05zczk1RqvOnuiHtP1P2iHV6pqI2X5uxfuutq2LvXnrO8VwgPVpKg==}
+  '@visactor/vutils@1.0.30':
+    resolution: {integrity: sha512-rx2JUasOSzvXoFNPwk+EPQ6uC+neF7UppQ58Dp0F7XwvTAMR7f0gGLLn5uu6finCLshJ0CAU/SnLIv3liHTGoA==}
 
   '@visactor/vutils@1.0.4':
     resolution: {integrity: sha512-GE149SM5WAc9DMNV7bGtPD4xHP68vbHMRuxGPJ3ndzAGLC/KuXpClteMw6bTY1fRX1vDLY/tQ/GVthgeOx4kDw==}
@@ -6551,6 +6554,7 @@ packages:
 
   geojson-linestring-dissolve@0.0.1:
     resolution: {integrity: sha512-Y8I2/Ea28R/Xeki7msBcpMvJL2TaPfaPKP8xqueJfQ9/jEhps+iOJxOR2XCBGgVb12Z6XnDb1CMbaPfLepsLaw==}
+    deprecated: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
 
   get-caller-file@1.0.3:
     resolution: {integrity: sha512-3t6rVToeoZfYSGd8YoLFR2DJkiQrIiUrGcjvFX2mDw3bn6k2OtwHN0TNCLbBO+w8qTvimhDkv+LSscbJY1vE6w==}
@@ -7245,6 +7249,10 @@ packages:
   ipaddr.js@1.9.1:
     resolution: {integrity: sha512-0KI/607xoxSToH7GjN1FfSbLoU0+btTicjsQSWQlh/hZykN8KpmMf7uYwPW3R+akZ6R/w18ZlXSHBYXiYUPO3g==}
     engines: {node: '>= 0.10'}
+
+  ipaddr.js@2.5.0:
+    resolution: {integrity: sha512-aq+t5NAc+cS6rZQQVWC2x98CPqGtKKTMDd4Gaodv0wShnItdKg/51djkGJ1hqH+Oy0ivDftCbSLCQob8zso01w==}
+    engines: {node: '>= 10'}
 
   is-absolute-url@3.0.3:
     resolution: {integrity: sha512-opmNIX7uFnS96NtPmhWQgQx6/NYFgsUXYMllcfzwWKUMwfo8kku1TvE6hkNcH+Q1ts5cMVrsY7j0bxXQDciu9Q==}
@@ -15115,12 +15123,12 @@ snapshots:
       simplify-geojson: 1.0.5
       topojson-client: 3.1.0
 
-  '@visactor/vdataset@1.0.28':
+  '@visactor/vdataset@1.0.30':
     dependencies:
       '@turf/flatten': 6.5.0
       '@turf/helpers': 6.5.0
       '@turf/rewind': 6.5.0
-      '@visactor/vutils': 1.0.28
+      '@visactor/vutils': 1.0.30
       d3-dsv: 2.0.0
       d3-geo: 1.12.1
       d3-hexbin: 0.2.2
@@ -15135,12 +15143,12 @@ snapshots:
       simplify-geojson: 1.0.5
       topojson-client: 3.1.0
 
-  '@visactor/vlayouts@1.0.28':
+  '@visactor/vlayouts@1.0.30':
     dependencies:
       '@turf/helpers': 6.5.0
       '@turf/invariant': 6.5.0
-      '@visactor/vscale': 1.0.28
-      '@visactor/vutils': 1.0.28
+      '@visactor/vscale': 1.0.30
+      '@visactor/vutils': 1.0.30
       eventemitter3: 4.0.7
 
   '@visactor/vmind@1.2.4-alpha.5':
@@ -15165,10 +15173,10 @@ snapshots:
       '@visactor/vrender-core': 1.0.0-alpha.18
       '@visactor/vutils': 1.0.4
 
-  '@visactor/vrender-animate@1.1.15':
+  '@visactor/vrender-animate@1.1.20':
     dependencies:
-      '@visactor/vrender-core': 1.1.15
-      '@visactor/vutils': 1.0.28
+      '@visactor/vrender-core': 1.1.20
+      '@visactor/vutils': 1.0.30
 
   '@visactor/vrender-components@1.0.0-alpha.18':
     dependencies:
@@ -15178,22 +15186,22 @@ snapshots:
       '@visactor/vscale': 1.0.4
       '@visactor/vutils': 1.0.4
 
-  '@visactor/vrender-components@1.1.15':
+  '@visactor/vrender-components@1.1.20':
     dependencies:
-      '@visactor/vrender-animate': 1.1.15
-      '@visactor/vrender-core': 1.1.15
-      '@visactor/vrender-kits': 1.1.15
-      '@visactor/vscale': 1.0.28
-      '@visactor/vutils': 1.0.28
+      '@visactor/vrender-animate': 1.1.20
+      '@visactor/vrender-core': 1.1.20
+      '@visactor/vrender-kits': 1.1.20
+      '@visactor/vscale': 1.0.30
+      '@visactor/vutils': 1.0.30
 
   '@visactor/vrender-core@1.0.0-alpha.18':
     dependencies:
       '@visactor/vutils': 1.0.4
       color-convert: 2.0.1
 
-  '@visactor/vrender-core@1.1.15':
+  '@visactor/vrender-core@1.1.20':
     dependencies:
-      '@visactor/vutils': 1.0.28
+      '@visactor/vutils': 1.0.30
       color-convert: 2.0.1
 
   '@visactor/vrender-kits@1.0.0-alpha.18':
@@ -15205,29 +15213,30 @@ snapshots:
       lottie-web: 5.13.0
       roughjs: 4.5.2
 
-  '@visactor/vrender-kits@1.1.15':
+  '@visactor/vrender-kits@1.1.20':
     dependencies:
       '@resvg/resvg-js': 2.4.1
-      '@visactor/vrender-core': 1.1.15
-      '@visactor/vutils': 1.0.28
+      '@visactor/vrender-core': 1.1.20
+      '@visactor/vutils': 1.0.30
       gifuct-js: 2.1.2
+      ipaddr.js: 2.5.0
       lottie-web: 5.13.0
       roughjs: 4.6.6
 
-  '@visactor/vrender@1.1.15':
+  '@visactor/vrender@1.1.20':
     dependencies:
-      '@visactor/vrender-animate': 1.1.15
-      '@visactor/vrender-components': 1.1.15
-      '@visactor/vrender-core': 1.1.15
-      '@visactor/vrender-kits': 1.1.15
+      '@visactor/vrender-animate': 1.1.20
+      '@visactor/vrender-components': 1.1.20
+      '@visactor/vrender-core': 1.1.20
+      '@visactor/vrender-kits': 1.1.20
 
   '@visactor/vscale@0.18.18':
     dependencies:
       '@visactor/vutils': 0.18.18
 
-  '@visactor/vscale@1.0.28':
+  '@visactor/vscale@1.0.30':
     dependencies:
-      '@visactor/vutils': 1.0.28
+      '@visactor/vutils': 1.0.30
 
   '@visactor/vscale@1.0.4':
     dependencies:
@@ -15288,7 +15297,7 @@ snapshots:
       '@turf/invariant': 6.5.0
       eventemitter3: 4.0.7
 
-  '@visactor/vutils@1.0.28':
+  '@visactor/vutils@1.0.30':
     dependencies:
       '@turf/helpers': 6.5.0
       '@turf/invariant': 6.5.0
@@ -20513,6 +20522,8 @@ snapshots:
   ip@1.1.9: {}
 
   ipaddr.js@1.9.1: {}
+
+  ipaddr.js@2.5.0: {}
 
   is-absolute-url@3.0.3: {}
 

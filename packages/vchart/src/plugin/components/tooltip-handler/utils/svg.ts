@@ -6,6 +6,18 @@ import { GradientParser } from '@visactor/vrender-core/svg';
 import { Bounds, isObject, isString } from '@visactor/vutils';
 import type { ITooltipShapeActual } from '../../../../typings';
 
+const toFiniteNumber = (value: unknown, fallback: number): number => {
+  if (value === null || value === undefined || value === '') {
+    return fallback;
+  }
+  const num = Number(value);
+  return Number.isFinite(num) ? num : fallback;
+};
+
+const sanitizeGradientId = (id?: string): string => {
+  return String(id ?? '').replace(/[^a-zA-Z0-9_-]/g, '');
+};
+
 export function getSvgHtml(option: ITooltipShapeActual | undefined, gradientId?: string) {
   if (!option || !option.hasShape || !option.shapeType) {
     return '';
@@ -13,8 +25,11 @@ export function getSvgHtml(option: ITooltipShapeActual | undefined, gradientId?:
 
   const styleString = `style="display:inline-block;vertical-align:middle;"`;
   const { shapeType, shapeStroke, shapeHollow = false, shapeFill } = option;
-  const size = option.shapeSize ?? 8;
-  const lineWidth = option.shapeLineWidth ? escapeHTML(option.shapeLineWidth) + 'px' : '0px';
+  const rawSize = toFiniteNumber(option.shapeSize, 8);
+  const size = rawSize >= 0 ? rawSize : 8;
+  const rawLineWidth = toFiniteNumber(option.shapeLineWidth, 0);
+  const lineWidthNumber = rawLineWidth > 0 ? rawLineWidth : 0;
+  const lineWidth = `${lineWidthNumber}px`;
   let fillString: string = 'currentColor';
   const getStroke = () => (shapeStroke ? escapeHTML(shapeStroke) : fillString);
 
@@ -41,14 +56,23 @@ export function getSvgHtml(option: ITooltipShapeActual | undefined, gradientId?:
       new Bounds()
     );
   }
-  let viewBox = `${bounds.x1} ${bounds.y1} ${bounds.width()} ${bounds.height()}`;
+  if (!bounds) {
+    return '';
+  }
+  const safePath = escapeHTML(path ?? '');
+  let x = toFiniteNumber(bounds.x1, 0);
+  let y = toFiniteNumber(bounds.y1, 0);
+  let w = toFiniteNumber(bounds.width(), 0);
+  let h = toFiniteNumber(bounds.height(), 0);
 
   // svg 不支持内描边，需要手动将描边空间预留在 viewBox 上
-  if (lineWidth !== '0px') {
-    const [x, y, w, h] = viewBox.split(' ').map(n => Number(n));
-    const lw = Number(lineWidth.slice(0, -2));
-    viewBox = `${x - lw / 2} ${y - lw / 2} ${w + lw} ${h + lw}`;
+  if (lineWidthNumber > 0) {
+    x -= lineWidthNumber / 2;
+    y -= lineWidthNumber / 2;
+    w += lineWidthNumber;
+    h += lineWidthNumber;
   }
+  const viewBox = `${x} ${y} ${w} ${h}`;
 
   const isFillGradientStr = GradientParser.IsGradientStr(shapeFill);
 
@@ -57,7 +81,7 @@ export function getSvgHtml(option: ITooltipShapeActual | undefined, gradientId?:
     return `
     <svg ${styleString} width="${size}" height="${size}" viewBox="${viewBox}">
       <path
-        d="${path}"
+        d="${safePath}"
         style="fill: ${fillString}; stroke: ${getStroke()}; stroke-width: ${lineWidth}"
       >
       </path>
@@ -67,21 +91,25 @@ export function getSvgHtml(option: ITooltipShapeActual | undefined, gradientId?:
   const shapeFillObject = isFillGradientStr ? GradientParser.Parse(shapeFill) : isObject(shapeFill) ? shapeFill : null;
 
   if (shapeFillObject) {
-    fillString = 'gradientColor' + (gradientId ?? '');
+    fillString = 'gradientColor' + sanitizeGradientId(gradientId);
     let gradient = '';
     const stops = ((shapeFillObject as IGradientColor).stops ?? [])
-      .map(s => `<stop offset="${escapeHTML(s.offset.toString())}" stop-color="${escapeHTML(s.color)}"/>`)
+      .map(s => {
+        const offset = escapeHTML(String(s.offset ?? ''));
+        const color = escapeHTML(String(s.color ?? ''));
+        return `<stop offset="${offset}" stop-color="${color}"/>`;
+      })
       .join('');
     if ((shapeFillObject as IGradientColor).gradient === 'radial') {
       gradient = `<radialGradient id="${fillString}" cx="50%" cy="50%" r="50%" fx="0%" fy="0%">
       ${stops}
       </radialGradient>`;
     } else if ((shapeFillObject as IGradientColor).gradient === 'linear') {
-      gradient = `<linearGradient id="${fillString}" x1="${
-        (((shapeFillObject as ILinearGradient).x0 as number) ?? 0) * 100
-      }%" y1="${(((shapeFillObject as ILinearGradient).y0 as number) ?? 0) * 100}%" x2="${
-        (((shapeFillObject as ILinearGradient).x1 as number) ?? 0) * 100
-      }%" y2="${(((shapeFillObject as ILinearGradient).y1 as number) ?? 0) * 100}%">
+      const x1 = toFiniteNumber((shapeFillObject as ILinearGradient).x0, 0) * 100;
+      const y1 = toFiniteNumber((shapeFillObject as ILinearGradient).y0, 0) * 100;
+      const x2 = toFiniteNumber((shapeFillObject as ILinearGradient).x1, 0) * 100;
+      const y2 = toFiniteNumber((shapeFillObject as ILinearGradient).y1, 0) * 100;
+      gradient = `<linearGradient id="${fillString}" x1="${x1}%" y1="${y1}%" x2="${x2}%" y2="${y2}%">
       ${stops}
       </linearGradient>`;
     }
@@ -89,7 +117,7 @@ export function getSvgHtml(option: ITooltipShapeActual | undefined, gradientId?:
     <svg ${styleString} width="${size}" height="${size}" viewBox="-0.5 -0.5 1 1">
       ${gradient}
       <path
-        d="${path}"
+        d="${safePath}"
         style="fill: url(#${fillString}); stroke: ${getStroke()}; stroke-width: ${lineWidth}"
       >
       </path>

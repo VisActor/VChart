@@ -1,6 +1,22 @@
 # Change Log - @visactor/vchart
 
-This log was last generated on Wed, 11 Nov 2026 03:02:49 GMT and should not be manually modified.
+This log was last generated on Wed, 30 Dec 2026 11:25:53 GMT and should not be manually modified.
+
+## 2.2.3
+Wed, 30 Dec 2026 11:25:53 GMT
+
+### Patches
+
+- 修复桑基图按名称或分组筛选图例时误清空整图的问题（#4584）。
+- 修复连续图例在全局颜色比例尺更新后仍显示旧数据范围的问题（#4587）。
+- fix(vchart): 防护配置层原型链污染与 tooltip SVG XSS（#4780），并升级 VUtil 依赖至 ~1.0.30、VRender 依赖至 1.1.20。
+- 升级 VUtil 系列依赖至 ~1.0.29，修复形状词云放大重排时的文字重叠问题（#4591）。
+
+### Updates
+
+- 修复圆形进度图忽略 maxValue 的问题（#3037），保留显式角度轴上限的优先级。
+- 修复雷达图半径轴的默认隐藏设置覆盖主题可见性的问题（#3371）。
+- 修复瀑布图堆积标签忽略 formatter 配置的问题（#4487）。
 
 ## 2.2.2
 Wed, 11 Nov 2026 03:02:49 GMT

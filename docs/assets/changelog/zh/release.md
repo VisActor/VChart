@@ -1,3 +1,27 @@
+# v2.2.3
+
+2026-12-30
+
+**🐛 问题修复**
+
+- **@visactor/vchart**: 加固配置转换与数据解析参数以防范原型链污染，并修复 tooltip SVG HTML 拼接与引号转义安全问题。（#4780）
+- **@visactor/vutils-extension**: 修复 `setProperty` 存在的原型链污染风险。（#4780）
+- **@visactor/vchart**: 升级 VUtil 系列依赖至 `~1.0.30`，升级 VRender 系列依赖至 `1.1.20`。（#4781）
+- **@visactor/vchart**: 修复雷达图半径轴默认隐藏设置覆盖主题可见性的问题（`#3371`）。（#4759）
+- **@visactor/vchart**: 修复瀑布图堆积标签忽略 `formatter` 配置的问题（`#4487`）。（#4752）
+- **@visactor/vchart**: 修复圆形进度图忽略 `maxValue` 的问题，同时保留显式角度轴上限优先级（`#3037`）。（#4757）
+- **@visactor/vchart**: 修复桑基图按名称或分组筛选图例时误清空整图的问题（`#4584`）。（#4747）
+- **@visactor/vchart**: 修复连续图例在全局颜色比例尺更新后仍显示旧数据范围的问题（`#4587`）。（#4746）
+- **@visactor/vchart**: 修复形状词云放大重排时的文字重叠问题（`#4591`）并同步底层 VRender 修复（`#4622`）。（#4743, #4744）
+
+**⚡ 性能优化**
+
+- **@visactor/vchart**: 优化多区域框选（brush）性能。（#4777）
+
+**Full Changelog**: https://github.com/VisActor/VChart/compare/v2.2.2...v2.2.3
+
+[更多详情请查看 v2.2.3](https://github.com/VisActor/VChart/releases/tag/v2.2.3)
+
 # v2.2.2
 
 2026-11-11

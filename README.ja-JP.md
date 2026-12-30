@@ -105,7 +105,7 @@ const spec = {
   }
 };
 
-// 'chart'は、<div id="chart"></chart>のようなDOMコンテナのIDです
+// 'chart'は、<div id="chart"></div>のようなDOMコンテナのIDです
 const vchart = new VChart(spec, { dom: 'chart' });
 vchart.renderAsync();
 ```

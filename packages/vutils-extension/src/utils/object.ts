@@ -21,19 +21,22 @@ export const includeSpec = <T = any>(spec: Partial<T>, searchSpec: Partial<T>): 
   return false;
 };
 
+const UNSAFE_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+const hasOwn = Object.prototype.hasOwnProperty;
+
 export const setProperty = <T>(target: T, path: Array<string | number>, value: any): T => {
-  if (isNil(path)) {
+  if (isNil(target) || isNil(path)) {
     return target;
   }
   const key = path[0];
-  if (isNil(key)) {
+  if (isNil(key) || UNSAFE_KEYS.has(String(key))) {
     return target;
   }
   if (path.length === 1) {
     target[key] = value;
     return target;
   }
-  if (isNil(target[key])) {
+  if (!hasOwn.call(target, key) || isNil(target[key])) {
     if (typeof path[1] === 'number') {
       target[key] = [];
     } else {

@@ -1,5 +1,27 @@
 import { isArray, isFunction, isPlainObject, isString } from '@visactor/vutils';
 
+const UNSAFE_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+
+export function stripUnsafeKeys<T>(value: T): T {
+  if (!value) {
+    return value;
+  }
+  if (isArray(value)) {
+    return value.map(item => stripUnsafeKeys(item)) as unknown as T;
+  }
+  if (isPlainObject(value)) {
+    const result: Record<string, unknown> = {};
+    for (const key of Object.keys(value)) {
+      if (UNSAFE_KEYS.has(key)) {
+        continue;
+      }
+      result[key] = stripUnsafeKeys((value as Record<string, unknown>)[key]);
+    }
+    return result as unknown as T;
+  }
+  return value;
+}
+
 interface IFunctionTransformRegistry {
   getFunction: (key: string) => unknown;
 }
@@ -18,10 +40,13 @@ export function specTransform(
     return spec;
   }
   // 如果是普通对象
-  if (spec.constructor === Object) {
+  if (isPlainObject(spec)) {
     const result: any = {};
     for (const key in spec as any) {
       if (Object.prototype.hasOwnProperty.call(spec, key)) {
+        if (key === '__proto__') {
+          continue;
+        }
         // todo 特殊处理怎样更合理?
         if (special[key]) {
           result[key] = special[key](spec[key]);
@@ -56,6 +81,9 @@ export function functionTransform(value: unknown, registry: IFunctionTransformRe
     const result: any = {};
     for (const key in value as any) {
       if (Object.prototype.hasOwnProperty.call(value, key)) {
+        if (key === '__proto__') {
+          continue;
+        }
         result[key] = functionTransform((value as any)[key], registry);
       }
     }

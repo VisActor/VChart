@@ -1,6 +1,6 @@
 {
   "name": "@visactor/vchart-extension",
-  "version": "2.2.2",
+  "version": "2.2.3",
   "description": "vchart extension package, including extension plugins and components",
   "sideEffects": false,
   "main": "cjs/index.js",
@@ -19,7 +19,7 @@
   "scripts": {
     "compile": "tsc --noEmit",
     "eslint": "eslint --debug --fix src/",
-    "build": "bundle",
+    "build": "bundle --clean",
     "build:umd": "bundle --clean -f  umd",
     "build:es": "bundle --clean -f  es",
     "build:cjs": "bundle --clean -f  cjs",
@@ -28,14 +28,14 @@
     "test:visual": "node scripts/visual-test.mjs"
   },
   "dependencies": {
-    "@visactor/vrender-core": "1.1.15",
-    "@visactor/vrender-kits": "1.1.15",
-    "@visactor/vrender-components": "1.1.15",
-    "@visactor/vrender-animate": "1.1.15",
-    "@visactor/vchart": "workspace:2.2.2",
-    "@visactor/vutils": "~1.0.28",
-    "@visactor/vdataset": "~1.0.28",
-    "@visactor/vlayouts": "~1.0.28"
+    "@visactor/vrender-core": "1.1.20",
+    "@visactor/vrender-kits": "1.1.20",
+    "@visactor/vrender-components": "1.1.20",
+    "@visactor/vrender-animate": "1.1.20",
+    "@visactor/vchart": "workspace:2.2.3",
+    "@visactor/vutils": "~1.0.30",
+    "@visactor/vdataset": "~1.0.30",
+    "@visactor/vlayouts": "~1.0.30"
   },
   "devDependencies": {
     "@internal/bundler": "workspace:*",
@@ -66,7 +66,7 @@
     "jest-electron": "^0.1.12",
     "ts-jest": "^26.0.0",
     "react-device-detect": "^2.2.2",
-    "@visactor/vscale": "~1.0.28"
+    "@visactor/vscale": "~1.0.30"
   },
   "publishConfig": {
     "access": "public",

@@ -105,7 +105,7 @@ const spec = {
   }
 };
 
-// 'chart' 是图表 dom 容器的 id，比如 <div id="chart"></chart>
+// 'chart' 是图表 dom 容器的 id，比如 <div id="chart"></div>
 const vchart = new VChart(spec, { dom: 'chart' });
 vchart.renderAsync();
 ```
